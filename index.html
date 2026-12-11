@@ -245,30 +245,6 @@
       object-fit: contain;
     }
 
-    .iso-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      white-space: nowrap;
-    }
-
-    .iso-badge::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-    }
-
     @media (max-width: 640px) {
       .brand-desktop {
         display: none;
@@ -279,13 +255,21 @@
     }
 
     .nav-links {
-      display: none;
+      display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 16px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 0.06em;
       color: var(--muted);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      white-space: nowrap;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
     }
 
     .nav-links a {
@@ -297,50 +281,10 @@
       color: var(--gold);
     }
 
-    @media (min-width: 980px) {
+    @media (min-width: 768px) {
       .nav-links {
-        display: flex;
-      }
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn-nav {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      color: var(--ink);
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .btn-nav:hover {
-      border-color: var(--gold-border);
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
-
-    .btn-nav--gold {
-      border-color: var(--gold-border);
-      color: var(--gold);
-      background: var(--gold-soft);
-    }
-
-    @media (max-width: 480px) {
-      .btn-nav--hide-xs {
-        display: none;
+        gap: 24px;
+        font-size: 12px;
       }
     }
 
@@ -1464,117 +1408,6 @@
       font-size: 11px;
     }
 
-    /* =========================================================================
-       MODAL PREVISUALIZAR PNGs LOCALES
-       ========================================================================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 250;
-      background: rgba(7, 9, 14, 0.82);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.is-open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 540px;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      padding: 24px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .modal-title {
-      font-family: var(--font-display);
-      font-size: 16px;
-      color: var(--ink);
-    }
-
-    .modal-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 14px;
-    }
-
-    .modal-close:hover {
-      color: var(--gold);
-      border-color: var(--gold-border);
-    }
-
-    .modal-desc {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .upload-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .upload-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    .upload-row__label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink);
-    }
-
-    .upload-row__sub {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      font-family: var(--font-sans);
-    }
-
-    .upload-btn {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      color: var(--gold);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .upload-btn input {
-      display: none;
-    }
-
     /* Toast */
     .toast {
       position: fixed;
@@ -1601,7 +1434,7 @@
     }
 
     @media print {
-      .navbar, .toggle-bar, .quick-presets, .slider-row, .toast, .modal-backdrop {
+      .navbar, .toggle-bar, .quick-presets, .slider-row, .toast {
         display: none !important;
       }
       .hero {
@@ -1634,26 +1467,21 @@
           <div class="brand-mobile__iso">
             <img data-asset="isotipo" src="img/isotipo.png" alt="Otra Nota Isotipo" onerror="window.handleImgError(this, 'img/isotipo.png', true)" />
           </div>
-          <span class="iso-badge">ISOTIPO ACTIVO</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#evolucion">Evolución</a>
-        <a href="#anatomia">Anatomía</a>
+        <a href="#anatomia">Inspector</a>
         <a href="#simulador">Escala</a>
-        <a href="#cromatica">Cromática</a>
+        <a href="#ecosistema">Ecosistema</a>
+        <a href="#cromatica">Sistema</a>
       </nav>
-
-      <div class="nav-actions">
-        <button type="button" class="btn-nav btn-nav--gold" id="openPngModal">Previsualizar PNGs locales</button>
-        <button type="button" class="btn-nav btn-nav--hide-xs" onclick="window.print()">Imprimir / PDF</button>
-      </div>
     </div>
   </header>
 
   <!-- =========================================================================
-       01 // PORTADA EDITORIAL
+       PORTADA EDITORIAL
        ========================================================================= -->
   <section id="portada" class="hero">
     <div class="container">
@@ -1664,7 +1492,7 @@
 
       <div class="hero-grid">
         <div>
-          <span class="hero-pill">01 // PORTADA EDITORIAL</span>
+          <span class="hero-pill">BRAND IDENTITY // DOSSIER</span>
           <h1 class="hero-title">De lo literal a lo esencial.</h1>
           <p class="hero-desc">
             Rediseño integral de la identidad visual de <strong>Otra Nota</strong>. Abandonamos el recurso literal de la nota musical ilustrada para consolidar un bloque tipográfico contundente, respaldado por un <strong>isotipo autónomo</strong> diseñado para rendir al máximo en todo el ecosistema digital.
@@ -1695,15 +1523,6 @@
               class="hero-visual__cover"
               onerror="window.handleImgError(this, 'img/logo-portada.png')"
             />
-            <div class="hero-iso-dock" aria-label="Reducción mínima Isotipo">
-              <div class="hero-iso-dock__img">
-                <img data-asset="isotipo" src="img/isotipo.png" alt="Isotipo Otra Nota" onerror="window.handleImgError(this, 'img/isotipo.png', true)" />
-              </div>
-              <div class="hero-iso-dock__text">
-                <span>REDUCCIÓN &lt; 480px</span>
-                Isotipo activo
-              </div>
-            </div>
           </div>
           <p class="hero-caption">FIG. 01 — Aplicación principal sobre atmósfera cromática (img/logo-portada.png)</p>
         </div>
@@ -1712,11 +1531,11 @@
   </section>
 
   <!-- =========================================================================
-       02 // EVOLUCIÓN MORFOLÓGICA
+       01 // EVOLUCIÓN MORFOLÓGICA
        ========================================================================= -->
   <section id="evolucion" class="section section--alt">
     <div class="container">
-      <div class="section-kicker">02 // EVOLUCIÓN MORFOLÓGICA</div>
+      <div class="section-kicker">01 // EVOLUCIÓN MORFOLÓGICA</div>
       <h2 class="section-title">Del cliché literal a la síntesis tipográfica</h2>
       <p class="section-lead">
         Recorrido en tres etapas que depura los elementos redundantes para resolver el equilibrio de masas, la lectura a distancia y la legibilidad en escalas reducidas.
@@ -1775,11 +1594,11 @@
   </section>
 
   <!-- =========================================================================
-       03 // ANATOMÍA & CONSTRUCCIÓN (INSPECTOR TÉCNICO 1:1)
+       02 // ANATOMÍA & CONSTRUCCIÓN (INSPECTOR TÉCNICO 1:1)
        ========================================================================= -->
   <section id="anatomia" class="section">
     <div class="container">
-      <div class="section-kicker">03 // ANATOMÍA &amp; CONSTRUCCIÓN</div>
+      <div class="section-kicker">02 // ANATOMÍA &amp; CONSTRUCCIÓN</div>
 
       <div class="inspector-header">
         <div>
@@ -1880,14 +1699,14 @@
   </section>
 
   <!-- =========================================================================
-       04 // SIMULADOR DE ESCALA & ECOSISTEMA DIGITAL
+       03 // COMPORTAMIENTO RESPONSIVO & SIMULADOR DE ESCALA
        ========================================================================= -->
   <section id="simulador" class="section section--alt">
     <div class="container">
-      <div class="section-kicker">04 // SIMULADOR DE ESCALA &amp; ECOSISTEMA DIGITAL</div>
+      <div class="section-kicker">03 // COMPORTAMIENTO RESPONSIVO &amp; SIMULADOR DE ESCALA</div>
       <h2 class="section-title">Reducción inteligente al Isotipo</h2>
       <p class="section-lead">
-        Deslizá entre <strong>32px y 360px</strong> para comprobar cómo la marca conmuta automáticamente del logotipo completo al <strong>isotipo</strong> al bajar de <strong>85px</strong>.
+        Deslizá entre <strong>24px y 280px</strong> para comprobar cómo la marca conmuta automáticamente del logotipo completo al <strong>isotipo</strong> al bajar de <strong>85px</strong>.
       </p>
 
       <div class="sim-box">
@@ -1897,22 +1716,22 @@
             <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">Umbral automático de conmutación: 85px.</p>
           </div>
           <div class="quick-presets">
-            <button type="button" class="preset-btn" data-size="32">Favicon 32px</button>
+            <button type="button" class="preset-btn" data-size="24">Favicon 24px</button>
             <button type="button" class="preset-btn" data-size="64">Avatar 64px</button>
-            <button type="button" class="preset-btn" data-size="140">Mobile 140px</button>
-            <button type="button" class="preset-btn is-active" data-size="240">Desktop 240px</button>
-            <button type="button" class="preset-btn" data-size="360">Máximo 360px</button>
+            <button type="button" class="preset-btn" data-size="120">Mobile 120px</button>
+            <button type="button" class="preset-btn is-active" data-size="200">Desktop 200px</button>
+            <button type="button" class="preset-btn" data-size="280">Máximo 280px</button>
           </div>
         </div>
 
         <div class="slider-row">
-          <span>32px</span>
-          <input id="scaleSlider" type="range" min="32" max="360" value="240" class="scale-slider" aria-label="Ancho de marca en píxeles" />
-          <span>360px</span>
+          <span>24px</span>
+          <input id="scaleSlider" type="range" min="24" max="280" value="200" class="scale-slider" aria-label="Ancho de marca en píxeles" />
+          <span>280px</span>
         </div>
 
         <div class="sim-stage">
-          <div id="simBrandBox" class="sim-brand-box" style="width: 240px; height: 240px;">
+          <div id="simBrandBox" class="sim-brand-box" style="width: 200px; height: 200px;">
             <img
               id="simLogoImg"
               data-asset="final"
@@ -1935,11 +1754,11 @@
         <div class="sim-monitors">
           <div class="monitor-chip">
             TAMAÑO ACTUAL
-            <strong id="monWidth">240px</strong>
+            <strong id="monWidth">200px</strong>
           </div>
           <div class="monitor-chip monitor-chip--accent">
-            VERSIÓN ACTIVA
-            <strong id="monActive">LOGOTIPO (img/logo-v3-final.png)</strong>
+            VERSIÓN RENDERIZADA
+            <strong id="monActive">LOGOTIPO COMPLETO (img/logo-v3-final.png)</strong>
           </div>
           <div class="monitor-chip">
             VIEWPORT REAL DEL NAVEGADOR
@@ -1947,13 +1766,25 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Mockups Digitales -->
+  <!-- =========================================================================
+       04 // ECOSISTEMA DIGITAL & APLICACIONES
+       ========================================================================= -->
+  <section id="ecosistema" class="section">
+    <div class="container">
+      <div class="section-kicker">04 // ECOSISTEMA DIGITAL &amp; APLICACIONES</div>
+      <h2 class="section-title">Presencia en plataformas y escenario</h2>
+      <p class="section-lead">
+        Integración coherente entre el isotipo para entornos circulares/app y el logotipo completo para lanzamientos y visuales en vivo.
+      </p>
+
       <div class="eco-grid">
         <div class="mockup-card">
           <div>
-            <span class="mockup-card__kicker">STREAMING</span>
-            <h3 class="mockup-card__title">Avatar de Spotify</h3>
+            <span class="mockup-card__kicker">STREAMING &amp; APP</span>
+            <h3 class="mockup-card__title">Avatar Spotify &amp; App Icon</h3>
           </div>
           <div class="spotify-mock">
             <div class="spotify-mock__avatar">
@@ -1990,8 +1821,8 @@
 
         <div class="mockup-card">
           <div>
-            <span class="mockup-card__kicker">LANZAMIENTOS</span>
-            <h3 class="mockup-card__title">Placa de Single / Álbum</h3>
+            <span class="mockup-card__kicker">LANZAMIENTOS &amp; ESCENARIO</span>
+            <h3 class="mockup-card__title">Single &amp; Visuales en Vivo</h3>
           </div>
           <div class="release-mock">
             <div class="release-mock__cover">
@@ -2011,7 +1842,7 @@
   <!-- =========================================================================
        05 // SISTEMA CROMÁTICO & MATRIZ DE RENDIMIENTO
        ========================================================================= -->
-  <section id="cromatica" class="section">
+  <section id="cromatica" class="section section--alt">
     <div class="container">
       <div class="section-kicker">05 // SISTEMA CROMÁTICO &amp; MATRIZ DE RENDIMIENTO</div>
       <h2 class="section-title">Paleta oficial y validación técnica</h2>
@@ -2025,10 +1856,10 @@
       </div>
 
       <div class="palette-grid">
-        <button type="button" class="swatch" data-hex="#1C1D24">
-          <div class="swatch__color" style="background: #1C1D24;"></div>
-          <span class="swatch__hex">#1C1D24</span>
-          <span class="swatch__name">Obsidiana Base</span>
+        <button type="button" class="swatch" data-hex="#1E2028">
+          <div class="swatch__color" style="background: #1E2028;"></div>
+          <span class="swatch__hex">#1E2028</span>
+          <span class="swatch__name">Obsidiana</span>
         </button>
 
         <button type="button" class="swatch" data-hex="#FFFFFF">
@@ -2037,22 +1868,22 @@
           <span class="swatch__name">Blanco Puro</span>
         </button>
 
-        <button type="button" class="swatch" data-hex="#F4B982">
-          <div class="swatch__color" style="background: #F4B982;"></div>
-          <span class="swatch__hex">#F4B982</span>
-          <span class="swatch__name">Ámbar Cálido</span>
+        <button type="button" class="swatch" data-hex="#F2C089">
+          <div class="swatch__color" style="background: #F2C089;"></div>
+          <span class="swatch__hex">#F2C089</span>
+          <span class="swatch__name">Ámbar Atmosférico</span>
         </button>
 
-        <button type="button" class="swatch" data-hex="#7B95AE">
-          <div class="swatch__color" style="background: #7B95AE;"></div>
-          <span class="swatch__hex">#7B95AE</span>
-          <span class="swatch__name">Azul Pizarra</span>
+        <button type="button" class="swatch" data-hex="#7893B0">
+          <div class="swatch__color" style="background: #7893B0;"></div>
+          <span class="swatch__hex">#7893B0</span>
+          <span class="swatch__name">Azul Acero</span>
         </button>
 
-        <button type="button" class="swatch" data-hex="#5A3E4B">
-          <div class="swatch__color" style="background: #5A3E4B;"></div>
-          <span class="swatch__hex">#5A3E4B</span>
-          <span class="swatch__name">Ciruela Profundo</span>
+        <button type="button" class="swatch" data-hex="#C5A059">
+          <div class="swatch__color" style="background: #C5A059;"></div>
+          <span class="swatch__hex">#C5A059</span>
+          <span class="swatch__name">Dorado Editorial</span>
         </button>
       </div>
 
@@ -2115,44 +1946,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- =========================================================================
-       MODAL: PREVISUALIZAR PNGs LOCALES (SOLO image/png)
-       ========================================================================= -->
-  <div id="pngModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pngModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="pngModalTitle" class="modal-title">Previsualizar PNGs locales</h3>
-        <button type="button" class="modal-close" id="closePngModal" aria-label="Cerrar">×</button>
-      </div>
-      <p class="modal-desc">
-        Si abrís este archivo sin la carpeta <code>img/</code> al lado, podés cargar tus archivos <strong>.png</strong> temporalmente para verlos en vivo en toda la presentación.
-      </p>
-
-      <div class="upload-list">
-        <div class="upload-row">
-          <div class="upload-row__label">img/logo-portada.png <span class="upload-row__sub">Portada / Hero</span></div>
-          <label class="upload-btn">Cargar PNG<input type="file" accept="image/png" data-target="portada" /></label>
-        </div>
-        <div class="upload-row">
-          <div class="upload-row__label">img/logo-v1-original.png <span class="upload-row__sub">Evolución 01</span></div>
-          <label class="upload-btn">Cargar PNG<input type="file" accept="image/png" data-target="v1" /></label>
-        </div>
-        <div class="upload-row">
-          <div class="upload-row__label">img/logo-v2-iteracion.png <span class="upload-row__sub">Evolución 02</span></div>
-          <label class="upload-btn">Cargar PNG<input type="file" accept="image/png" data-target="v2" /></label>
-        </div>
-        <div class="upload-row">
-          <div class="upload-row__label">img/logo-v3-final.png <span class="upload-row__sub">Logotipo final 1:1</span></div>
-          <label class="upload-btn">Cargar PNG<input type="file" accept="image/png" data-target="final" /></label>
-        </div>
-        <div class="upload-row">
-          <div class="upload-row__label">img/isotipo.png <span class="upload-row__sub">Isotipo / Favicon</span></div>
-          <label class="upload-btn">Cargar PNG<input type="file" accept="image/png" data-target="isotipo" /></label>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite">HEX copiado</div>
@@ -2263,7 +2056,6 @@
       var heroViewportStatus = document.getElementById('heroViewportStatus');
       var heroViewportDetail = document.getElementById('heroViewportDetail');
       var heroStripImg = document.getElementById('heroStripImg');
-      var customAssets = {};
 
       function updateViewportMonitor() {
         var w = window.innerWidth;
@@ -2283,8 +2075,7 @@
             : 'Navbar mostrando logotipo completo (img/logo-v3-final.png)';
         }
         if (heroStripImg && heroStripImg.dataset.fallbackDone !== 'true') {
-          var key = isMobileNav ? 'isotipo' : 'final';
-          var targetSrc = customAssets[key] || (isMobileNav ? 'img/isotipo.png' : 'img/logo-v3-final.png');
+          var targetSrc = isMobileNav ? 'img/isotipo.png' : 'img/logo-v3-final.png';
           if (heroStripImg.getAttribute('src') !== targetSrc) {
             heroStripImg.setAttribute('src', targetSrc);
           }
@@ -2329,56 +2120,7 @@
         });
       });
 
-      /* 6. MODAL PREVISUALIZAR PNGs LOCALES */
-      var pngModal = document.getElementById('pngModal');
-      var openPngModal = document.getElementById('openPngModal');
-      var closePngModal = document.getElementById('closePngModal');
-
-      if (openPngModal && pngModal) {
-        openPngModal.addEventListener('click', function () {
-          pngModal.classList.add('is-open');
-        });
-      }
-
-      if (closePngModal && pngModal) {
-        closePngModal.addEventListener('click', function () {
-          pngModal.classList.remove('is-open');
-        });
-        pngModal.addEventListener('click', function (e) {
-          if (e.target === pngModal) pngModal.classList.remove('is-open');
-        });
-      }
-
-      document.querySelectorAll('#pngModal input[type="file"]').forEach(function (input) {
-        input.addEventListener('change', function (e) {
-          var file = e.target.files && e.target.files[0];
-          if (!file) return;
-          var key = input.getAttribute('data-target');
-          var objectUrl = URL.createObjectURL(file);
-          customAssets[key] = objectUrl;
-
-          document.querySelectorAll('img[data-asset="' + key + '"]').forEach(function (img) {
-            img.dataset.fallbackDone = 'false';
-            img.style.display = 'block';
-            img.src = objectUrl;
-            var parent = img.parentNode;
-            if (parent) {
-              var fb = parent.querySelector('.img-fallback');
-              if (fb) fb.remove();
-            }
-          });
-
-          if (key === 'isotipo') {
-            var fav = document.querySelector('link[rel="icon"]');
-            if (fav) fav.href = objectUrl;
-          }
-
-          updateViewportMonitor();
-          showToast('PNG cargado: ' + file.name);
-        });
-      });
-
-      /* 7. NAVEGACIÓN ACTIVA AL HACER SCROLL */
+      /* 6. NAVEGACIÓN ACTIVA AL HACER SCROLL */
       var sections = document.querySelectorAll('section[id]');
       var navLinks = document.querySelectorAll('.nav-links a');
 

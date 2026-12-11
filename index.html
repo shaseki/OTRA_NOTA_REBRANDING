@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OTRA NOTA — Brand Identity Showcase // 2026</title>
 
-  <!-- Google Fonts: Unbounded, Archivo, Inter, JetBrains Mono -->
+  <!-- Google Fonts: Unbounded, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,800;0,900;1,800;1,900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@600;700;900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,17 +18,16 @@
         extend: {
           colors: {
             obsidian: '#0B0E14',
-            slateDeep: '#131620',
-            slateCard: '#22222A',
-            ink: '#F5F5F7',
-            muted: '#8E95A5',
-            plum: '#5D4756',
-            amberGlow: '#F4C08A',
-            mistBlue: '#7A9BB8',
+            card: '#131620',
+            borderSubtle: '#222736',
+            ink: '#F4F5F7',
+            muted: '#8D95A8',
+            warm: '#E5B486',
+            steel: '#7A95B0',
+            logoDark: '#1E1F26',
           },
           fontFamily: {
             display: ['Unbounded', 'sans-serif'],
-            logo: ['Archivo', 'sans-serif'],
             sans: ['Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
@@ -40,108 +39,111 @@
   <style>
     :root {
       --bg-obsidian: #0B0E14;
-      --surface-deep: #131620;
-      --surface-card: #22222A;
-      --text-primary: #F5F5F7;
-      --text-muted: #8E95A5;
-      --accent-plum: #5D4756;
-      --accent-amber: #F4C08A;
-      --accent-blue: #7A9BB8;
+      --bg-card: #131620;
+      --border-subtle: #222736;
+      --text-ink: #F4F5F7;
+      --text-muted: #8D95A8;
+      --accent-warm: #E5B486;
+      --accent-steel: #7A95B0;
     }
 
-    body {
+    html, body {
       background-color: var(--bg-obsidian);
-      color: var(--text-primary);
+      color: var(--text-ink);
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Atmospheric Psychedelic Diagonal Gradient (Extracted from OtraNota-psicodelico2) */
-    .psychedelic-bg {
-      background: linear-gradient(
-        132deg,
-        #3e2c39 0%,
-        #5D4756 18%,
-        #b88875 37%,
-        #F4C08A 50%,
-        #b6a59d 64%,
-        #7A9BB8 82%,
-        #3a4d63 100%
-      );
-      background-size: 160% 160%;
-      animation: atmosphereShift 16s ease-in-out infinite alternate;
+    /* Inspector Stage: Locked 1:1 Aspect Ratio (Zero drift on Mobile & Desktop) */
+    .inspector-stage {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #1E1F26;
+      border: 1px solid #222736;
+      transition: background-color 0.3s ease;
     }
 
-    @keyframes atmosphereShift {
-      0% { background-position: 0% 20%; }
-      50% { background-position: 60% 50%; }
-      100% { background-position: 100% 80%; }
+    .inspector-stage.inverted {
+      background: #E1E0D9;
     }
 
-    /* Subtle Editorial Grain Overlay */
-    .grain-overlay {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
-      background-size: 24px 24px;
+    .inspector-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: filter 0.3s ease;
     }
 
-    /* Blueprint Technical Grid */
-    .blueprint-grid {
-      background-size: 32px 32px;
-      background-image:
-        linear-gradient(to right, rgba(142, 149, 165, 0.09) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(142, 149, 165, 0.09) 1px, transparent 1px);
+    .inspector-stage.inverted .inspector-img {
+      filter: invert(1);
     }
 
-    .blueprint-grid-light {
-      background-size: 32px 32px;
-      background-image:
-        linear-gradient(to right, rgba(11, 14, 20, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(11, 14, 20, 0.08) 1px, transparent 1px);
+    .inspector-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
-    /* Scroll Reveal Animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    /* Fallback placeholder when local images are not yet in img/ */
+    .img-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      background: #131620;
+      border: 1px dashed #2E3446;
+      color: #8D95A8;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
     }
 
-    /* Custom Range Slider for Scale Stress Test */
+    /* Custom Range Slider */
     input[type="range"].editorial-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 4px;
-      background: #2a2f3d;
+      background: #222736;
       border-radius: 999px;
       outline: none;
     }
+
     input[type="range"].editorial-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border-radius: 999px;
-      background: #F4C08A;
+      background: #E5B486;
       border: 3px solid #0B0E14;
       cursor: pointer;
-      box-shadow: 0 0 0 1px rgba(244, 192, 138, 0.5);
+      box-shadow: 0 0 0 1px rgba(229, 180, 134, 0.55);
       transition: transform 0.15s ease;
     }
+
     input[type="range"].editorial-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+      transform: scale(1.12);
     }
 
-    /* Animated Pulse Ring for Semantic Incision Callout */
+    /* Subtle Pulse for Semantic Incision Indicator */
     @keyframes pulseRing {
-      0% { transform: scale(0.92); opacity: 0.9; }
+      0% { transform: scale(0.92); opacity: 0.95; }
       70% { transform: scale(1.18); opacity: 0.25; }
-      100% { transform: scale(0.92); opacity: 0.9; }
+      100% { transform: scale(0.92); opacity: 0.95; }
     }
     .incision-pulse {
       transform-box: fill-box;
@@ -149,167 +151,155 @@
       animation: pulseRing 2.4s ease-in-out infinite;
     }
 
-    /* Active Nav Link */
-    .nav-link.active {
-      color: #F4C08A;
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    /* Stage LED Scanlines */
-    .led-scanlines {
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.22),
-        rgba(0, 0, 0, 0.22) 2px,
-        transparent 2px,
-        transparent 4px
-      );
+    .nav-link.active {
+      color: #E5B486;
     }
   </style>
 </head>
-<body class="selection:bg-amberGlow selection:text-obsidian">
+<body class="selection:bg-warm selection:text-obsidian">
 
   <!-- =========================================================================
-       STICKY EDITORIAL NAVBAR
+       1. HEADER FIJO MINIMALISTA
        ========================================================================= -->
-  <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-obsidian/80 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand + Issue Tag -->
-      <a href="#portada" class="flex items-center gap-3 group">
-        <span class="font-display font-black tracking-tight text-sm sm:text-base text-ink group-hover:text-amberGlow transition-colors">
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-borderSubtle bg-obsidian/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Marca -->
+      <a href="#portada" class="flex items-center gap-2.5 group min-w-0">
+        <span class="font-display font-black tracking-tight text-xs sm:text-sm text-ink group-hover:text-warm transition-colors truncate">
           OTRA NOTA
         </span>
-        <span class="hidden sm:inline-block h-4 w-px bg-white/15"></span>
+        <span class="hidden sm:inline-block h-3.5 w-px bg-borderSubtle"></span>
         <span class="hidden sm:inline-block font-mono text-[11px] tracking-widest text-muted uppercase">
-          IDENTIDAD VISUAL // 2026
+          BRAND DOSSIER
         </span>
       </a>
 
-      <!-- Center Navigation -->
+      <!-- Navegación Desktop -->
       <nav class="hidden md:flex items-center gap-6 font-mono text-xs tracking-wider text-muted">
-        <a href="#concepto" class="nav-link hover:text-ink transition-colors">01 Concepto</a>
-        <a href="#evolucion" class="nav-link hover:text-ink transition-colors">02 Evolución</a>
-        <a href="#anatomia" class="nav-link hover:text-ink transition-colors">03 Anatomía</a>
-        <a href="#digitalidad" class="nav-link hover:text-ink transition-colors">04 Digitalidad</a>
-        <a href="#color" class="nav-link hover:text-ink transition-colors">05 Color</a>
+        <a href="#concepto" class="nav-link hover:text-ink transition-colors">Concepto</a>
+        <a href="#evolucion" class="nav-link hover:text-ink transition-colors">Evolución</a>
+        <a href="#inspector" class="nav-link hover:text-ink transition-colors">Inspector</a>
+        <a href="#escala" class="nav-link hover:text-ink transition-colors">Escala</a>
+        <a href="#paleta" class="nav-link hover:text-ink transition-colors">Paleta</a>
       </nav>
 
-      <!-- Right Action: Upload Local Assets -->
+      <!-- Botón Previsualización Local -->
       <button
-        id="openAssetsModalBtn"
+        id="openPreviewModalBtn"
         type="button"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-amberGlow/50 text-xs font-mono text-ink transition-all cursor-pointer"
+        class="shrink-0 inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-full border border-borderSubtle bg-card hover:border-warm/60 hover:bg-warm/10 text-[11px] font-mono text-ink transition-all cursor-pointer"
       >
-        <svg class="w-3.5 h-3.5 text-amberGlow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-3.5 h-3.5 text-warm shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
         </svg>
-        <span>Cargar Assets</span>
+        <span class="hidden sm:inline">Cargar carpeta / Previsualizar imágenes</span>
+        <span class="sm:hidden">Previsualizar</span>
       </button>
     </div>
   </header>
 
   <!-- =========================================================================
-       HERO SECTION (PORTADA DE REVISTA)
+       2. PORTADA (HERO) ESTILO REVISTA ADOBE
        ========================================================================= -->
-  <section id="portada" class="relative min-h-screen flex flex-col justify-between pt-20 pb-8 px-4 sm:px-8 lg:px-12 psychedelic-bg overflow-hidden">
-    <!-- Subtle vignette for editorial depth -->
-    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/35 via-transparent to-obsidian/65 pointer-events-none"></div>
-
-    <!-- Top Magazine Metadata Corners -->
-    <div class="relative z-10 max-w-7xl w-full mx-auto flex flex-wrap justify-between items-center gap-2 font-mono text-[11px] sm:text-xs tracking-widest uppercase text-white/85 pt-4">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-white"></span>
-        <span>ISSUE 01 — REBRANDING</span>
-      </div>
-      <div class="text-right">
-        <span>SISTEMA DE IDENTIDAD &amp; APLICACIÓN DIGITAL</span>
-      </div>
-    </div>
-
-    <!-- Center Hero Logo Display -->
-    <div class="relative z-10 max-w-4xl w-full mx-auto my-auto py-16 flex flex-col items-center text-center">
-      <!--
-        PARA DEPLOY EN GITHUB PAGES / SERVIDOR:
-        Si preferís usar tu imagen exportada en lugar del SVG vectorial, reemplazá el div #hero-logo-slot
-        por: <img src="./assets/OtraNota-psicodelico2.jpg" alt="OTRA NOTA Logo" class="w-full max-w-2xl rounded-2xl shadow-2xl" />
-      -->
-      <div id="hero-logo-slot" class="w-full max-w-2xl px-4 transition-transform duration-700 hover:scale-[1.02]">
-        <!-- Vector SVG injected via JS template for razor-sharp rendering -->
-        <div class="logo-svg-mount" data-color="#FFFFFF" data-mask-id="hero-mask"></div>
+  <section id="portada" class="pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 sm:px-6 lg:px-8 border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto">
+      <!-- Metadatos editoriales -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 mb-10 border-b border-borderSubtle font-mono text-[11px] tracking-widest uppercase text-muted">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-warm"></span>
+          <span>DOSSIER DE IDENTIDAD VISUAL · 2026</span>
+        </div>
+        <span class="normal-case font-sans text-xs sm:text-sm text-ink/90 tracking-normal">
+          Diseñado por Ariel Contini para Nicolas Rey de "Otra Nota".
+        </span>
       </div>
 
-      <p class="mt-8 max-w-xl text-sm sm:text-base text-white/85 font-light tracking-wide">
-        Estudio de caso y presentación oficial del nuevo logotipo para <strong class="font-semibold text-white">Otra Nota</strong>. Síntesis tipográfica, rigor geométrico y alto rendimiento digital.
-      </p>
-    </div>
+      <!-- Grid Editorial: Texto Izquierda + Cuadrado 1:1 Derecha -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-warm/10 border border-warm/30 font-mono text-[11px] tracking-widest text-warm uppercase">
+            REBRANDING MUSICAL
+          </span>
+          <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.1] tracking-tight text-ink">
+            Del cliché literal a la síntesis tipográfica.
+          </h1>
+          <p class="text-muted text-sm sm:text-base leading-relaxed max-w-xl">
+            Presentación oficial del nuevo sistema de identidad visual de <strong class="text-ink font-medium">Otra Nota</strong>. Un rediseño pensado para ganar peso escénico, legibilidad extrema en plataformas digitales y una firma visual propia libre de lugares comunes.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="#evolucion" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-warm text-obsidian font-mono text-xs font-semibold tracking-wider uppercase hover:bg-[#eec59e] transition-colors">
+              Ver Evolución
+            </a>
+            <a href="#inspector" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-card border border-borderSubtle text-ink font-mono text-xs tracking-wider uppercase hover:border-warm/50 transition-colors">
+              Inspector Técnico
+            </a>
+          </div>
+        </div>
 
-    <!-- Bottom Metadata & Scroll Cue -->
-    <div class="relative z-10 max-w-7xl w-full mx-auto flex flex-wrap justify-between items-end gap-4 font-mono text-[11px] tracking-widest uppercase text-white/80">
-      <div>
-        <span class="block text-white/55">DIRECCIÓN DE ARTE &amp; BRANDING · ARGENTINA 2026</span>
-        <span class="text-white font-medium normal-case tracking-normal text-xs sm:text-sm">Diseñado por Ariel Contini para Nicolas Rey de "Otra Nota".</span>
+        <!-- Visual Principal 1:1 -->
+        <div class="lg:col-span-6">
+          <div class="relative w-full max-w-[480px] mx-auto aspect-square rounded-2xl overflow-hidden border border-borderSubtle bg-card shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
+            <img
+              src="img/logo-portada.jpg"
+              data-asset="portada"
+              alt="Otra Nota - Logo Final"
+              class="w-full h-full object-cover block"
+              onerror="window.handleImgError(this, 'img/logo-portada.png')"
+            />
+          </div>
+          <p class="mt-3 text-center font-mono text-[11px] text-muted">
+            FIG. 01 — Aplicación principal sobre atmósfera cromática (1:1)
+          </p>
+        </div>
       </div>
-      <a href="#concepto" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-obsidian/40 backdrop-blur-md border border-white/20 hover:bg-obsidian/65 transition-colors">
-        <span>SCROLL PARA EXPLORAR</span>
-        <span class="animate-bounce">↓</span>
-      </a>
     </div>
   </section>
 
   <!-- =========================================================================
-       SECTION 01: CONCEPTO RECTOR (EDITORIAL SPREAD)
+       3. SECCIÓN 01 // CONCEPTO & DIAGNÓSTICO
        ========================================================================= -->
-  <section id="concepto" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+  <section id="concepto" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-borderSubtle">
     <div class="max-w-7xl mx-auto">
-      <!-- Section Header -->
-      <div class="flex items-center gap-4 mb-12 reveal">
-        <span class="font-mono text-xs tracking-widest text-amberGlow uppercase">01 // CONCEPTO RECTOR</span>
-        <span class="h-px flex-1 bg-white/10"></span>
+      <div class="flex items-center gap-4 mb-10 reveal">
+        <span class="font-mono text-xs tracking-widest text-warm uppercase">01 // CONCEPTO &amp; DIAGNÓSTICO</span>
+        <span class="h-px flex-1 bg-borderSubtle"></span>
       </div>
 
-      <!-- Asymmetric 2-Column Magazine Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <!-- Left: Giant Display Pull-Quote -->
-        <div class="lg:col-span-6 reveal">
-          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.15] tracking-tight text-ink">
-            «Dejar atrás el cliché literal para construir un bloque sonoro con identidad propia.»
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-5 reveal">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight text-ink">
+            Por qué abandonamos la nota musical explícita.
           </h2>
-          <p class="mt-6 text-muted text-base sm:text-lg leading-relaxed font-light">
-            En la escena musical, la nota musical explícita es el recurso más saturado y predecible. Para posicionar a <span class="text-ink font-medium">Otra Nota</span> con una estética madura, profesional y lista para festivales, abandonamos la ilustración obvia y trasladamos el concepto directamente a la arquitectura de las letras.
+          <p class="mt-5 text-sm sm:text-base text-muted leading-relaxed">
+            La corchea dibujada es el recurso más saturado en proyectos musicales emergentes. Al intentar forzarla dentro de una tipografía pesada, los trazos finos y orgánicos chocaban contra la geometría sólida del bloque, debilitando la lectura y colapsando en tamaños pequeños.
           </p>
         </div>
 
-        <!-- Right: 3 Numbered Pillars -->
-        <div class="lg:col-span-6 space-y-6 reveal">
-          <!-- Pillar 01 -->
-          <article class="p-6 sm:p-7 rounded-2xl bg-slateDeep border border-white/10 hover:border-white/20 transition-colors">
-            <div class="flex items-baseline justify-between mb-3">
-              <h3 class="font-display font-bold text-lg text-ink">01. Síntesis Formal</h3>
-              <span class="font-mono text-xs text-amberGlow">MENOS ES MÁS</span>
-            </div>
-            <p class="text-sm sm:text-base text-muted leading-relaxed">
-              Eliminamos los trazos caligráficos delgados que se quebraban en tamaños pequeños. Cada carácter responde a un mismo sistema geométrico de pesos uniformes, logrando una lectura inmediata en menos de un segundo.
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 reveal">
+          <article class="p-6 rounded-2xl bg-card border border-borderSubtle">
+            <span class="font-mono text-[11px] text-warm uppercase tracking-widest">01 / BLOQUE NEO-GROTESCO</span>
+            <h3 class="font-display font-bold text-base text-ink mt-2 mb-2.5">Peso e Impulso (11°)</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Las dos líneas apiladas en tipografía Extended Black Italic con inclinación a 11° hacia adelante generan un bloque compacto con volumen sonoro y presencia inmediata en flyers y escenarios.
             </p>
           </article>
 
-          <!-- Pillar 02 -->
-          <article class="p-6 sm:p-7 rounded-2xl bg-slateDeep border border-white/10 hover:border-amberGlow/40 transition-colors">
-            <div class="flex items-baseline justify-between mb-3">
-              <h3 class="font-display font-bold text-lg text-ink">02. Tensión Rítmica (La Incisión)</h3>
-              <span class="font-mono text-xs text-amberGlow">REFUERZO SEMÁNTICO</span>
-            </div>
-            <p class="text-sm sm:text-base text-muted leading-relaxed">
-              El corte diagonal en espacio negativo sobre el arco superior de la <strong class="text-ink">«O»</strong> de <em>NOTA</em> —alineado con el asta de la <strong class="text-ink">«T»</strong>— materializa la idea de <em>«otra nota»</em>: una síncopa, un quiebre sutil dentro de un patrón sólido que funciona como firma sin sacrificar legibilidad.
-            </p>
-          </article>
-
-          <!-- Pillar 03 -->
-          <article class="p-6 sm:p-7 rounded-2xl bg-slateDeep border border-white/10 hover:border-white/20 transition-colors">
-            <div class="flex items-baseline justify-between mb-3">
-              <h3 class="font-display font-bold text-lg text-ink">03. Peso de Bloque</h3>
-              <span class="font-mono text-xs text-amberGlow">IMPACTO ESCÉNICO</span>
-            </div>
-            <p class="text-sm sm:text-base text-muted leading-relaxed">
-              Al apilar ambas palabras con interletraje e interlineado ajustados e inclinación dinámica de 11°, la marca opera como un sello compacto. Resiste la competencia visual en flyers, portadas y pantallas LED.
+          <article class="p-6 rounded-2xl bg-card border border-borderSubtle">
+            <span class="font-mono text-[11px] text-steel uppercase tracking-widest">02 / GESTO SEMÁNTICO</span>
+            <h3 class="font-display font-bold text-base text-ink mt-2 mb-2.5">La Incisión en la «O»</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              En lugar de ilustrar una nota, un corte diagonal limpio en el hombro superior de la «O» de <em>NOTA</em> introduce una síncopa visual que materializa el concepto de «otra nota» sin sacrificar legibilidad.
             </p>
           </article>
         </div>
@@ -318,634 +308,542 @@
   </section>
 
   <!-- =========================================================================
-       SECTION 02: EVOLUCIÓN MORFOLÓGICA (3-STAGE COMPARISON)
+       4. SECCIÓN 02 // EVOLUCIÓN MORFOLÓGICA
        ========================================================================= -->
-  <section id="evolucion" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-slateDeep/40">
+  <section id="evolucion" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-borderSubtle bg-card/30">
     <div class="max-w-7xl mx-auto">
-      <!-- Section Header -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
         <div>
-          <span class="font-mono text-xs tracking-widest text-amberGlow uppercase block mb-3">02 // EVOLUCIÓN MORFOLÓGICA</span>
-          <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink tracking-tight">Del recurso literal a la síntesis</h2>
+          <span class="font-mono text-xs tracking-widest text-warm uppercase block mb-2.5">02 // EVOLUCIÓN MORFOLÓGICA</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink tracking-tight">Del Boceto a la Síntesis</h2>
         </div>
         <p class="font-mono text-xs text-muted max-w-sm">
-          Hacé clic en cualquier tarjeta para previsualizar tus archivos locales (JPG/PNG) si deseás reemplazar los diagramas vectoriales.
+          Comparativa directa de las tres instancias del proceso de rediseño.
         </p>
       </div>
 
-      <!-- 3-Stage Editorial Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-
-        <!-- STAGE 01: Versión Inicial -->
-        <div class="reveal flex flex-col rounded-2xl bg-slateDeep border border-white/10 overflow-hidden group">
-          <!-- Clickable Image/Diagram Slot -->
-          <!-- DEPLOY: Reemplazar contenido por <img src="./assets/otra-nota-vieja.jpg" ... /> -->
-          <div
-            data-upload-target="v1"
-            title="Clic para cargar otra-nota-vieja.jpg"
-            class="upload-trigger relative aspect-[16/11] bg-[#070709] flex items-center justify-center p-6 cursor-pointer overflow-hidden border-b border-white/10"
-          >
-            <div id="slot-v1" class="w-full h-full flex items-center justify-center">
-              <!-- Clean Vector Diagram of Stage 01 (Detached Eighth Note on Right) -->
-              <svg viewBox="0 0 420 200" class="w-full max-w-[280px] h-auto opacity-85">
-                <g fill="#E5E7EB" font-family="Archivo, sans-serif" font-weight="900" font-style="italic">
-                  <text x="20" y="92" font-size="76" letter-spacing="-2" transform="scale(1.12, 1)">OTRA</text>
-                  <text x="14" y="162" font-size="76" letter-spacing="-2" transform="scale(1.12, 1)">NOTA</text>
-                </g>
-                <!-- Detached eighth note on right -->
-                <path d="M335 38 L355 148 C345 144 330 148 322 158 C314 168 318 180 330 183 C344 186 362 178 368 164 L350 64 C372 74 388 94 384 122 C398 96 392 66 364 48 L335 38 Z" fill="#E5E7EB" opacity="0.9"/>
-              </svg>
-            </div>
-            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-black/70 border border-white/15 font-mono text-[10px] text-muted opacity-0 group-hover:opacity-100 transition-opacity">
-              + Cargar JPG/PNG
-            </span>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Tarjeta 01: Versión Inicial -->
+        <article class="reveal flex flex-col rounded-2xl bg-card border border-borderSubtle overflow-hidden">
+          <div class="aspect-square bg-black border-b border-borderSubtle overflow-hidden">
+            <img
+              src="img/logo-v1-original.jpg"
+              data-asset="v1"
+              alt="Otra Nota - Versión Inicial"
+              class="w-full h-full object-contain block"
+              onerror="window.handleImgError(this, 'img/logo-v1-original.jpg')"
+            />
           </div>
           <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-3">
-              <span class="font-mono text-xs text-muted uppercase tracking-wider">ETAPA 01</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-red-500/10 text-red-300 border border-red-500/20">DIAGNÓSTICO</span>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="font-mono text-xs text-muted">ETAPA 01</span>
+              <span class="px-2 py-0.5 rounded-full font-mono text-[10px] bg-red-500/10 text-red-300 border border-red-500/20">CLICHÉ VISUAL</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-ink mb-2">Versión Inicial (Nota anexa)</h3>
+            <h3 class="font-display font-bold text-base text-ink mb-2">Versión Inicial</h3>
             <p class="text-sm text-muted leading-relaxed">
-              La corchea adosada al margen derecho opera como un elemento externo que desbalancea el peso óptico del bloque y remite a un recurso genérico de la industria.
+              Nota separada a la derecha. Desconexión formal respecto al peso del bloque tipográfico y uso de un recurso literal genérico.
             </p>
           </div>
-        </div>
+        </article>
 
-        <!-- STAGE 02: Iteración Intermedia -->
-        <div class="reveal flex flex-col rounded-2xl bg-slateDeep border border-white/10 overflow-hidden group">
-          <!-- DEPLOY: Reemplazar contenido por <img src="./assets/iteracion.jpg" ... /> -->
-          <div
-            data-upload-target="v2"
-            title="Clic para cargar iteracion.jpg"
-            class="upload-trigger relative aspect-[16/11] bg-[#070709] flex items-center justify-center p-6 cursor-pointer overflow-hidden border-b border-white/10"
-          >
-            <div id="slot-v2" class="w-full h-full flex items-center justify-center">
-              <!-- Clean Vector Diagram of Stage 02 (Thin note replacing T and dropping into O) -->
-              <svg viewBox="0 0 420 200" class="w-full max-w-[280px] h-auto opacity-85">
-                <g fill="#E5E7EB" font-family="Archivo, sans-serif" font-weight="900" font-style="italic">
-                  <text x="28" y="92" font-size="76" transform="scale(1.12, 1)">O</text>
-                  <text x="180" y="92" font-size="76" transform="scale(1.12, 1)">RA</text>
-                  <text x="18" y="162" font-size="76" letter-spacing="-1" transform="scale(1.12, 1)">NOTA</text>
-                </g>
-                <!-- Thin calligraphic note replacing T and entering O -->
-                <path d="M138 22 C160 36 186 38 198 54 C205 64 199 80 192 86 C195 72 192 60 180 56 L160 54 L179 138 C182 150 174 162 162 164 C150 166 144 158 148 148 C152 140 162 138 168 140 L150 56 L138 22 Z" fill="#FFFFFF"/>
-              </svg>
-            </div>
-            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-black/70 border border-white/15 font-mono text-[10px] text-muted opacity-0 group-hover:opacity-100 transition-opacity">
-              + Cargar JPG/PNG
-            </span>
+        <!-- Tarjeta 02: Iteración Intermedia -->
+        <article class="reveal flex flex-col rounded-2xl bg-card border border-borderSubtle overflow-hidden">
+          <div class="aspect-square bg-black border-b border-borderSubtle overflow-hidden">
+            <img
+              src="img/logo-v2-iteracion.jpg"
+              data-asset="v2"
+              alt="Otra Nota - Iteración Intermedia"
+              class="w-full h-full object-contain block"
+              onerror="window.handleImgError(this, 'img/logo-v2-iteracion.png')"
+            />
           </div>
           <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-3">
-              <span class="font-mono text-xs text-muted uppercase tracking-wider">ETAPA 02</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20">CONFLICTO FORMAL</span>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="font-mono text-xs text-muted">ETAPA 02</span>
+              <span class="px-2 py-0.5 rounded-full font-mono text-[10px] bg-amber-500/10 text-amber-300 border border-amber-500/20">TRAZOS FRÁGILES</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-ink mb-2">Iteración Intermedia (Fusión T+O)</h3>
+            <h3 class="font-display font-bold text-base text-ink mb-2">Iteración Intermedia</h3>
             <p class="text-sm text-muted leading-relaxed">
-              Al reemplazar la «T» por una nota delgada se pierde legibilidad rápida (se lee «O RA»), chocan los grosores caligráficos con el bloque geométrico y se genera aire negativo sucio dentro de la «O».
+              Intento de fusión T→O. Los trazos finos rompen la lectura rápida (se lee «O RA») y colapsan al reducir el logotipo en mobile.
             </p>
           </div>
-        </div>
+        </article>
 
-        <!-- STAGE 03: Solución Final -->
-        <div class="reveal flex flex-col rounded-2xl bg-slateCard border border-amberGlow/45 shadow-[0_0_40px_rgba(244,192,138,0.08)] overflow-hidden group">
-          <!-- DEPLOY: Reemplazar contenido por <img src="./assets/logo-iso@4x.png" ... /> -->
-          <div
-            data-upload-target="v3"
-            title="Clic para cargar logo-iso@4x.png"
-            class="upload-trigger relative aspect-[16/11] bg-[#22222A] flex items-center justify-center p-8 cursor-pointer overflow-hidden border-b border-white/10"
-          >
-            <div id="slot-v3" class="w-full h-full flex items-center justify-center">
-              <div class="logo-svg-mount w-full max-w-[270px]" data-color="#FFFFFF" data-mask-id="evo-final-mask"></div>
-            </div>
-            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-black/70 border border-white/15 font-mono text-[10px] text-muted opacity-0 group-hover:opacity-100 transition-opacity">
-              + Cargar JPG/PNG
-            </span>
+        <!-- Tarjeta 03 (Destacada): Solución Final -->
+        <article class="reveal flex flex-col rounded-2xl bg-card border border-warm/60 shadow-[0_0_40px_rgba(229,180,134,0.08)] overflow-hidden">
+          <div class="aspect-square bg-logoDark border-b border-borderSubtle overflow-hidden">
+            <img
+              src="img/logo-v3-final.png"
+              data-asset="v3"
+              alt="Otra Nota - Solución Final"
+              class="w-full h-full object-contain block"
+              onerror="window.handleImgError(this, 'img/logo-v3-final.png')"
+            />
           </div>
           <div class="p-6 flex-1 flex flex-col">
-            <div class="flex items-center justify-between mb-3">
-              <span class="font-mono text-xs text-amberGlow uppercase tracking-wider">ETAPA 03 // APROBADA</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">SOLUCIÓN FINAL</span>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="font-mono text-xs text-warm">ETAPA 03 // FINAL</span>
+              <span class="px-2 py-0.5 rounded-full font-mono text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">APROBADA</span>
             </div>
-            <h3 class="font-display font-bold text-lg text-ink mb-2">Bloque Compacto + Incisión</h3>
-            <p class="text-sm text-ink/80 leading-relaxed">
-              Unificación total de pesos tipográficos, lectura instantánea de «OTRA NOTA» y refuerzo semántico limpio mediante una única incisión diagonal en espacio negativo.
+            <h3 class="font-display font-bold text-base text-ink mb-2">Solución Final</h3>
+            <p class="text-sm text-ink/90 leading-relaxed">
+              Bloque compacto unificado, máxima legibilidad a cualquier distancia y gesto semántico sutil en la «O» alineado a 11°.
             </p>
           </div>
-        </div>
-
+        </article>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       SECTION 03: ANATOMÍA & CONSTRUCCIÓN (INTERACTIVE BLUEPRINT INSPECTOR)
+       5. SECCIÓN 03 // INSPECTOR TÉCNICO (CERO DESFASAJE EN MOBILE)
        ========================================================================= -->
-  <section id="anatomia" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+  <section id="inspector" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-borderSubtle">
     <div class="max-w-7xl mx-auto">
-      <!-- Header & Controls -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal">
         <div>
-          <span class="font-mono text-xs tracking-widest text-amberGlow uppercase block mb-3">03 // ANATOMÍA &amp; CONSTRUCCIÓN</span>
-          <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink tracking-tight">Inspector Técnico Vectorial</h2>
+          <span class="font-mono text-xs tracking-widest text-warm uppercase block mb-2.5">03 // ANATOMÍA &amp; CONSTRUCCIÓN</span>
+          <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink tracking-tight">Inspector Técnico</h2>
         </div>
 
-        <!-- Interactive Layer Toggles -->
+        <!-- Botones Toggle -->
         <div class="flex flex-wrap gap-2.5">
-          <button type="button" data-toggle="grid" class="inspector-btn active px-3.5 py-2 rounded-xl font-mono text-xs border border-amberGlow/60 bg-amberGlow/15 text-amberGlow transition-all cursor-pointer">
+          <button type="button" data-toggle="grid" class="inspector-btn px-4 py-2.5 rounded-full font-mono text-xs border border-warm bg-warm/15 text-warm transition-all cursor-pointer">
             Grilla &amp; Eje 11°
           </button>
-          <button type="button" data-toggle="incision" class="inspector-btn active px-3.5 py-2 rounded-xl font-mono text-xs border border-amberGlow/60 bg-amberGlow/15 text-amberGlow transition-all cursor-pointer">
+          <button type="button" data-toggle="incision" class="inspector-btn px-4 py-2.5 rounded-full font-mono text-xs border border-warm bg-warm/15 text-warm transition-all cursor-pointer">
             Incisión Semántica
           </button>
-          <button type="button" data-toggle="safezone" class="inspector-btn px-3.5 py-2 rounded-xl font-mono text-xs border border-white/15 bg-slateDeep text-muted hover:text-ink transition-all cursor-pointer">
+          <button type="button" data-toggle="safezone" class="inspector-btn px-4 py-2.5 rounded-full font-mono text-xs border border-borderSubtle bg-card text-muted hover:text-ink transition-all cursor-pointer">
             Área de Resguardo
           </button>
-          <button type="button" data-toggle="invert" class="inspector-btn px-3.5 py-2 rounded-xl font-mono text-xs border border-white/15 bg-slateDeep text-muted hover:text-ink transition-all cursor-pointer">
+          <button type="button" data-toggle="invert" class="inspector-btn px-4 py-2.5 rounded-full font-mono text-xs border border-borderSubtle bg-card text-muted hover:text-ink transition-all cursor-pointer">
             Inversión B/N
           </button>
         </div>
       </div>
 
-      <!-- Interactive Blueprint Canvas -->
-      <div
-        id="blueprintCanvas"
-        class="reveal relative w-full rounded-3xl border border-white/15 bg-[#12151E] blueprint-grid overflow-hidden transition-colors duration-300"
-      >
-        <!-- Corner Coordinates -->
-        <div class="absolute top-4 left-5 font-mono text-[11px] text-muted/70 pointer-events-none select-none">
-          VIEWBOX // 520 × 280 PX
-        </div>
-        <div class="absolute top-4 right-5 font-mono text-[11px] text-muted/70 pointer-events-none select-none">
-          SLANT_ANGLE: 11.0°
-        </div>
+      <!-- Visor 1:1 Sincronizado -->
+      <div class="reveal">
+        <div id="inspectorStage" class="inspector-stage">
+          <!-- Capa A: Imagen Real 1:1 -->
+          <img
+            id="inspectorImg"
+            src="img/logo-v3-final.png"
+            data-asset="v3"
+            alt="Inspector Técnico Otra Nota"
+            class="inspector-img"
+            onerror="window.handleImgError(this, 'img/logo-v3-final.png')"
+          />
 
-        <!-- Main SVG Inspector -->
-        <div class="w-full max-w-4xl mx-auto px-4 sm:px-12 py-12 sm:py-16">
-          <svg id="anatomySvg" viewBox="0 0 520 280" class="w-full h-auto overflow-visible">
+          <!-- Capa B: Overlay SVG Exacto 1000x1000 -->
+          <svg
+            viewBox="0 0 1000 1000"
+            preserveAspectRatio="xMidYMid meet"
+            class="inspector-overlay"
+            aria-hidden="true"
+          >
             <defs>
-              <!-- Negative-space mask for the signature diagonal cut in the "O" of NOTA -->
-              <mask id="anatomy-logo-mask">
-                <rect x="0" y="0" width="520" height="280" fill="white" />
-                <!-- Sharp 11° diagonal cut on upper-right arc of the O in NOTA, aligned under T stem -->
-                <polygon points="241,142 252,142 243,192 232,192" fill="black" />
-              </mask>
+              <!-- Grilla sutil cada 50 unidades -->
+              <pattern id="techGrid50" width="50" height="50" patternUnits="userSpaceOnUse">
+                <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#8D95A8" stroke-opacity="0.14" stroke-width="1" />
+              </pattern>
             </defs>
 
-            <!-- LAYER: Safe Clearspace (Área de Resguardo) -->
-            <g id="layer-safezone" class="opacity-0 transition-opacity duration-300">
-              <rect x="34" y="24" width="452" height="232" rx="4" fill="none" stroke="#7A9BB8" stroke-width="1.2" stroke-dasharray="6 4" />
-              <!-- Corner X-height markers -->
-              <rect x="34" y="24" width="32" height="32" fill="rgba(122,155,184,0.12)" stroke="#7A9BB8" stroke-width="0.8" />
-              <text x="45" y="44" fill="#7A9BB8" font-family="JetBrains Mono, monospace" font-size="11">X</text>
-              <rect x="454" y="224" width="32" height="32" fill="rgba(122,155,184,0.12)" stroke="#7A9BB8" stroke-width="0.8" />
-              <text x="465" y="244" fill="#7A9BB8" font-family="JetBrains Mono, monospace" font-size="11">X</text>
-              <text x="260" y="16" text-anchor="middle" fill="#7A9BB8" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">ÁREA DE RESGUARDO MÍNIMA = 1X</text>
+            <!-- CAPA 1: Grilla & Eje 11° -->
+            <g id="layer-grid" style="opacity: 1; transition: opacity 0.25s ease;">
+              <rect x="0" y="0" width="1000" height="1000" fill="url(#techGrid50)" />
+              <!-- Líneas horizontales de base y altura de X -->
+              <line x1="60" y1="295" x2="940" y2="295" stroke="#E5B486" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 6" />
+              <line x1="60" y1="444" x2="940" y2="444" stroke="#E5B486" stroke-opacity="0.55" stroke-width="1.5" />
+              <line x1="60" y1="456" x2="940" y2="456" stroke="#E5B486" stroke-opacity="0.55" stroke-width="1.5" />
+              <line x1="60" y1="605" x2="940" y2="605" stroke="#E5B486" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 6" />
+
+              <!-- Línea punteada inclinada a 11° siguiendo el eje de la incisión -->
+              <line x1="515" y1="220" x2="445" y2="650" stroke="#E5B486" stroke-width="2.2" stroke-dasharray="10 7" />
+              <circle cx="515" cy="220" r="5" fill="#E5B486" />
+
+              <!-- Etiqueta superior en y=195 (fuera del texto) -->
+              <rect x="385" y="168" width="260" height="38" rx="8" fill="#0B0E14" fill-opacity="0.9" stroke="#E5B486" stroke-opacity="0.7" stroke-width="1.5" />
+              <text x="515" y="195" text-anchor="middle" fill="#E5B486" font-family="JetBrains Mono, monospace" font-size="19" font-weight="600" letter-spacing="1">
+                EJE 11° (SLANT)
+              </text>
             </g>
 
-            <!-- LAYER: Slant & Alignment Grid (Grilla & Eje 11°) -->
-            <g id="layer-grid" class="opacity-100 transition-opacity duration-300">
-              <!-- Horizontal baseline & cap-height guides -->
-              <line x1="20" y1="58" x2="500" y2="58" stroke="#F4C08A" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="20" y1="138" x2="500" y2="138" stroke="#F4C08A" stroke-opacity="0.35" stroke-width="1" />
-              <line x1="20" y1="146" x2="500" y2="146" stroke="#F4C08A" stroke-opacity="0.35" stroke-width="1" />
-              <line x1="20" y1="226" x2="500" y2="226" stroke="#F4C08A" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 3" />
-
-              <!-- 11° Slant Axis Lines -->
-              <line x1="126" y1="28" x2="88" y2="252" stroke="#F4C08A" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4" />
-              <line x1="264" y1="28" x2="226" y2="252" stroke="#F4C08A" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="5 3" />
-              <line x1="436" y1="28" x2="398" y2="252" stroke="#F4C08A" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4" />
-
-              <!-- Angle label -->
-              <text x="272" y="44" fill="#F4C08A" font-family="JetBrains Mono, monospace" font-size="10">EJE 11° (T → O)</text>
+            <!-- CAPA 2: Incisión Semántica -->
+            <g id="layer-incision" style="opacity: 1; transition: opacity 0.25s ease;">
+              <!-- Círculo indicador en la incisión superior de la O -->
+              <circle cx="478" cy="480" r="36" fill="none" stroke="#E5B486" stroke-width="2.5" class="incision-pulse" />
+              <circle cx="478" cy="480" r="5.5" fill="#E5B486" />
+              <!-- Línea guía hacia abajo hasta y=700 -->
+              <line x1="478" y1="516" x2="478" y2="700" stroke="#E5B486" stroke-width="2" />
+              <!-- Pastilla de texto en y=725 (fuera de las letras) -->
+              <rect x="318" y="700" width="320" height="40" rx="8" fill="#0B0E14" fill-opacity="0.92" stroke="#E5B486" stroke-opacity="0.75" stroke-width="1.5" />
+              <text x="478" y="725" text-anchor="middle" fill="#E5B486" font-family="JetBrains Mono, monospace" font-size="18" font-weight="600" letter-spacing="0.8">
+                INCISIÓN SEMÁNTICA (11°)
+              </text>
             </g>
 
-            <!-- CORE LOGO GROUP -->
-            <g id="anatomy-logo-fill" fill="#FFFFFF" mask="url(#anatomy-logo-mask)">
-              <g font-family="Archivo, sans-serif" font-weight="900" font-style="italic" text-anchor="middle">
-                <!-- Wide extended feel via horizontal scale -->
-                <text x="218" y="136" font-size="106" letter-spacing="-3" transform="scale(1.2, 1)">OTRA</text>
-                <text x="214" y="224" font-size="106" letter-spacing="-2.5" transform="scale(1.2, 1)">NOTA</text>
-              </g>
-            </g>
+            <!-- CAPA 3: Área de Resguardo -->
+            <g id="layer-safezone" style="opacity: 0; transition: opacity 0.25s ease;">
+              <rect x="75" y="235" width="850" height="430" fill="none" stroke="#7A95B0" stroke-width="2.5" stroke-dasharray="12 8" />
+              <!-- Marcas de cota X en las 4 esquinas -->
+              <rect x="75" y="235" width="50" height="50" fill="#7A95B0" fill-opacity="0.18" stroke="#7A95B0" stroke-width="1.5" />
+              <text x="100" y="268" text-anchor="middle" fill="#7A95B0" font-family="JetBrains Mono, monospace" font-size="22" font-weight="600">X</text>
 
-            <!-- LAYER: Semantic Incision Callout -->
-            <g id="layer-incision" class="opacity-100 transition-opacity duration-300">
-              <circle cx="243" cy="166" r="24" fill="none" stroke="#F4C08A" stroke-width="1.5" class="incision-pulse" />
-              <circle cx="243" cy="166" r="3.5" fill="#F4C08A" />
-              <polyline points="262,150 296,116 392,116" fill="none" stroke="#F4C08A" stroke-width="1.2" />
-              <rect x="300" y="96" width="184" height="22" rx="4" fill="#0B0E14" fill-opacity="0.88" stroke="#F4C08A" stroke-opacity="0.5" stroke-width="0.8" />
-              <text x="392" y="111" text-anchor="middle" fill="#F4C08A" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="0.5">INCISIÓN SEMÁNTICA (11°)</text>
+              <rect x="875" y="235" width="50" height="50" fill="#7A95B0" fill-opacity="0.18" stroke="#7A95B0" stroke-width="1.5" />
+              <text x="900" y="268" text-anchor="middle" fill="#7A95B0" font-family="JetBrains Mono, monospace" font-size="22" font-weight="600">X</text>
+
+              <rect x="75" y="615" width="50" height="50" fill="#7A95B0" fill-opacity="0.18" stroke="#7A95B0" stroke-width="1.5" />
+              <text x="100" y="648" text-anchor="middle" fill="#7A95B0" font-family="JetBrains Mono, monospace" font-size="22" font-weight="600">X</text>
+
+              <rect x="875" y="615" width="50" height="50" fill="#7A95B0" fill-opacity="0.18" stroke="#7A95B0" stroke-width="1.5" />
+              <text x="900" y="648" text-anchor="middle" fill="#7A95B0" font-family="JetBrains Mono, monospace" font-size="22" font-weight="600">X</text>
             </g>
           </svg>
         </div>
       </div>
 
-      <!-- Technical Spec Strip -->
-      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4 reveal">
-        <div class="p-4 rounded-xl bg-slateDeep border border-white/10">
-          <span class="block font-mono text-[10px] text-muted uppercase tracking-widest mb-1">TIPOGRAFÍA BASE</span>
+      <!-- Tarjetas Técnicas -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+        <div class="p-5 rounded-2xl bg-card border border-borderSubtle">
+          <span class="block font-mono text-[10px] text-muted uppercase tracking-widest mb-1.5">TIPOGRAFÍA BASE</span>
           <span class="text-sm font-medium text-ink">Neo-Grotesca Extended Black Italic</span>
         </div>
-        <div class="p-4 rounded-xl bg-slateDeep border border-white/10">
-          <span class="block font-mono text-[10px] text-muted uppercase tracking-widest mb-1">INCLINACIÓN (SLANT)</span>
+        <div class="p-5 rounded-2xl bg-card border border-borderSubtle">
+          <span class="block font-mono text-[10px] text-muted uppercase tracking-widest mb-1.5">INCLINACIÓN</span>
           <span class="text-sm font-medium text-ink">11° hacia adelante</span>
         </div>
-        <div class="p-4 rounded-xl bg-slateDeep border border-white/10">
-          <span class="block font-mono text-[10px] text-muted uppercase tracking-widest mb-1">INTERLINEADO</span>
-          <span class="text-sm font-medium text-ink">Compacto / Sello de Bloque</span>
+        <div class="p-5 rounded-2xl bg-card border border-borderSubtle">
+          <span class="block font-mono text-[10px] text-muted uppercase tracking-widest mb-1.5">RECURSO</span>
+          <span class="text-sm font-medium text-ink">Incisión diagonal en espacio negativo</span>
         </div>
-        <div class="p-4 rounded-xl bg-slateDeep border border-white/10">
-          <span class="block font-mono text-[10px] text-muted uppercase tracking-widest mb-1">TRAZOS &amp; PESO</span>
-          <span class="text-sm font-medium text-ink">Masa uniforme sin quiebres</span>
+        <div class="p-5 rounded-2xl bg-card border border-borderSubtle">
+          <span class="block font-mono text-[10px] text-muted uppercase tracking-widest mb-1.5">ESCALABILIDAD</span>
+          <span class="text-sm font-medium text-ink">Óptima desde 24px hasta pantallas LED de escenario</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       SECTION 04: PRUEBA DE DIGITALIDAD & ESCALA (LIVE STRESS TEST)
+       6. SECCIÓN 04 // PRUEBA DE ESCALA DIGITAL
        ========================================================================= -->
-  <section id="digitalidad" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-slateDeep/40">
-    <div class="max-w-7xl mx-auto">
-      <!-- Header -->
-      <div class="mb-14 reveal">
-        <span class="font-mono text-xs tracking-widest text-amberGlow uppercase block mb-3">04 // PRUEBA DE DIGITALIDAD &amp; ESCALA</span>
-        <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink tracking-tight">Rendimiento real en todo el ecosistema</h2>
-      </div>
-
-      <!-- Interactive Scale Stress Test -->
-      <div class="reveal p-6 sm:p-8 rounded-3xl bg-slateDeep border border-white/10 mb-10">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <h3 class="font-display font-bold text-lg text-ink">Simulador de Reducción en Vivo</h3>
-            <p class="text-sm text-muted">Deslizá para comprobar que el logotipo conserva legibilidad absoluta desde un favicon hasta un encabezado.</p>
-          </div>
-          <div class="flex items-center gap-3">
-            <span id="scaleBadge" class="px-3 py-1 rounded-full bg-amberGlow/15 border border-amberGlow/40 font-mono text-xs text-amberGlow">
-              160px — Tamaño Estándar
-            </span>
-          </div>
-        </div>
-
-        <!-- Slider Control -->
-        <div class="flex items-center gap-4 mb-8">
-          <span class="font-mono text-xs text-muted">24px</span>
-          <input id="scaleSlider" type="range" min="24" max="320" value="160" class="editorial-slider" aria-label="Control de escala del logotipo" />
-          <span class="font-mono text-xs text-muted">320px</span>
-        </div>
-
-        <!-- Live Preview Stage -->
-        <div class="min-h-[210px] rounded-2xl bg-obsidian border border-white/10 flex flex-col items-center justify-center p-6 overflow-hidden">
-          <div id="scalableLogoBox" style="width: 160px;" class="transition-[width] duration-75">
-            <div class="logo-svg-mount" data-color="#FFFFFF" data-mask-id="scale-mask"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Digital Ecosystem Mockups Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
-
-        <!-- Mockup 1: Spotify / Redes Avatars -->
-        <div class="p-6 rounded-2xl bg-slateDeep border border-white/10 flex flex-col justify-between">
-          <div>
-            <span class="font-mono text-[10px] text-amberGlow uppercase tracking-widest">SPOTIFY / INSTAGRAM</span>
-            <h3 class="font-display font-bold text-base text-ink mt-1 mb-4">Avatares Circulares</h3>
-          </div>
-          <div class="py-6 flex items-center justify-center gap-6 bg-obsidian/70 rounded-xl border border-white/5">
-            <!-- 120px Avatar -->
-            <div class="flex flex-col items-center gap-2">
-              <div class="w-[110px] h-[110px] rounded-full psychedelic-bg p-3 flex items-center justify-center shadow-lg border border-white/15">
-                <div class="logo-svg-mount w-full" data-color="#FFFFFF" data-mask-id="avatar-lg-mask"></div>
-              </div>
-              <span class="font-mono text-[10px] text-muted">120px</span>
-            </div>
-            <!-- 64px Avatar -->
-            <div class="flex flex-col items-center gap-2">
-              <div class="w-16 h-16 rounded-full bg-slateCard p-2 flex items-center justify-center shadow-md border border-white/15">
-                <div class="logo-svg-mount w-full" data-color="#FFFFFF" data-mask-id="avatar-sm-mask"></div>
-              </div>
-              <span class="font-mono text-[10px] text-muted">64px</span>
-            </div>
-          </div>
-          <p class="mt-4 text-xs text-muted leading-relaxed">
-            La proporción compacta del bloque apilado ocupa el centro óptico del círculo sin dejar vacíos incómodos.
-          </p>
-        </div>
-
-        <!-- Mockup 2: Flyer de Festival -->
-        <div class="p-6 rounded-2xl bg-slateDeep border border-white/10 flex flex-col justify-between">
-          <div>
-            <span class="font-mono text-[10px] text-amberGlow uppercase tracking-widest">COMPETENCIA VISUAL</span>
-            <h3 class="font-display font-bold text-base text-ink mt-1 mb-4">Grilla de Festival</h3>
-          </div>
-          <div class="p-5 bg-[#090B10] rounded-xl border border-white/10 text-center flex flex-col items-center justify-center gap-3">
-            <span class="font-mono text-[9px] tracking-[0.25em] text-muted uppercase">FESTIVAL ROCK SUR · DÍA 02</span>
-            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 opacity-45 text-xs font-display tracking-wide">
-              <span>LOS VÉRTICES</span>
-              <span>•</span>
-              <span>ESTACIÓN CERO</span>
-            </div>
-            <!-- Highlighted OTRA NOTA block -->
-            <div class="py-1.5 px-3 rounded-lg bg-white/5 border border-amberGlow/30">
-              <div class="logo-svg-mount w-28" data-color="#FFFFFF" data-mask-id="flyer-mask"></div>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 opacity-40 text-[10px] font-mono">
-              <span>MAR DE CENIZA</span>
-              <span>/</span>
-              <span>PULSO ELÉCTRICO</span>
-              <span>/</span>
-              <span>NÓMADAS</span>
-            </div>
-          </div>
-          <p class="mt-4 text-xs text-muted leading-relaxed">
-            Su masa extra-negra impone jerarquía inmediata frente a marcas tipográficas más livianas o recargadas.
-          </p>
-        </div>
-
-        <!-- Mockup 3: Visual de Escenario (LED 16:9) -->
-        <div class="p-6 rounded-2xl bg-slateDeep border border-white/10 flex flex-col justify-between">
-          <div>
-            <span class="font-mono text-[10px] text-amberGlow uppercase tracking-widest">PANTALLA LED 16:9</span>
-            <h3 class="font-display font-bold text-base text-ink mt-1 mb-4">Visual de Escenario</h3>
-          </div>
-          <div class="relative aspect-video rounded-xl overflow-hidden bg-obsidian border border-white/15 flex items-center justify-center p-6">
-            <!-- Subtle stage spotlight glow -->
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(244,192,138,0.22),rgba(93,71,86,0.18)_45%,transparent_75%)]"></div>
-            <div class="absolute inset-0 led-scanlines pointer-events-none"></div>
-            <div class="relative z-10 logo-svg-mount w-40 drop-shadow-[0_0_22px_rgba(255,255,255,0.35)]" data-color="#FFFFFF" data-mask-id="stage-mask"></div>
-            <span class="absolute bottom-2 left-3 font-mono text-[9px] text-white/50">LIVE // STAGE BACKDROP</span>
-          </div>
-          <p class="mt-4 text-xs text-muted leading-relaxed">
-            Alto contraste limpio que proyecta presencia escénica y se recorta con nitidez bajo luces y humo.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       SECTION 05: SISTEMA CROMÁTICO & ATMÓSFERA
-       ========================================================================= -->
-  <section id="color" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-white/10">
+  <section id="escala" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-borderSubtle bg-card/30">
     <div class="max-w-7xl mx-auto">
       <div class="mb-12 reveal">
-        <span class="font-mono text-xs tracking-widest text-amberGlow uppercase block mb-3">05 // SISTEMA CROMÁTICO &amp; ATMÓSFERA</span>
-        <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink tracking-tight">Paleta Oficial &amp; Probador de Superficies</h2>
-        <p class="mt-3 text-muted text-sm sm:text-base max-w-2xl">
-          Hacé clic en cualquier color para copiar su código HEX y probar en vivo cómo responde el logotipo sobre esa superficie.
+        <span class="font-mono text-xs tracking-widest text-warm uppercase block mb-2.5">04 // PRUEBA DE ESCALA DIGITAL</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink tracking-tight">Reducción &amp; Ecosistema Real</h2>
+      </div>
+
+      <!-- Slider Interactivo (24px a 220px) -->
+      <div class="reveal p-6 sm:p-8 rounded-3xl bg-card border border-borderSubtle mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-ink">Simulador de Escala en Vivo</h3>
+            <p class="text-sm text-muted mt-1">Deslizá para verificar la legibilidad de <code class="font-mono text-xs text-warm">logo-v3-final.png</code> en tamaños críticos.</p>
+          </div>
+          <span id="scaleBadge" class="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-warm/15 border border-warm/40 font-mono text-xs text-warm">
+            130px — Estándar Digital
+          </span>
+        </div>
+
+        <div class="flex items-center gap-4 mb-8">
+          <span class="font-mono text-xs text-muted">24px</span>
+          <input id="scaleSlider" type="range" min="24" max="220" value="130" class="editorial-slider" aria-label="Tamaño del logotipo" />
+          <span class="font-mono text-xs text-muted">220px</span>
+        </div>
+
+        <div class="min-h-[240px] rounded-2xl bg-logoDark border border-borderSubtle flex items-center justify-center p-6 overflow-hidden">
+          <img
+            id="scalableLogoImg"
+            src="img/logo-v3-final.png"
+            data-asset="v3"
+            alt="Prueba de escala Otra Nota"
+            style="width: 130px; height: 130px;"
+            class="object-contain block transition-all duration-75"
+            onerror="window.handleImgError(this, 'img/logo-v3-final.png')"
+          />
+        </div>
+      </div>
+
+      <!-- Mockups Reales: Spotify, Instagram y Favicon -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <!-- Spotify Avatar -->
+        <div class="p-6 rounded-2xl bg-card border border-borderSubtle flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[10px] text-warm uppercase tracking-widest">STREAMING</span>
+            <h3 class="font-display font-bold text-base text-ink mt-1 mb-4">Avatar de Spotify</h3>
+          </div>
+          <div class="py-6 px-4 rounded-xl bg-obsidian border border-borderSubtle flex items-center gap-4">
+            <div class="w-20 h-20 rounded-full overflow-hidden border border-white/15 shrink-0 bg-card">
+              <img
+                src="img/logo-portada.jpg"
+                data-asset="portada"
+                alt="Spotify Avatar Otra Nota"
+                class="w-full h-full object-cover block"
+                onerror="window.handleImgError(this, 'img/logo-portada.png')"
+              />
+            </div>
+            <div class="min-w-0">
+              <span class="inline-flex items-center gap-1 text-[10px] font-mono text-steel uppercase">● Artista verificado</span>
+              <p class="font-display font-bold text-sm text-ink truncate mt-0.5">Otra Nota</p>
+              <p class="text-xs text-muted">Perfil oficial</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instagram Avatar -->
+        <div class="p-6 rounded-2xl bg-card border border-borderSubtle flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[10px] text-warm uppercase tracking-widest">REDES SOCIALES</span>
+            <h3 class="font-display font-bold text-base text-ink mt-1 mb-4">Avatar de Instagram</h3>
+          </div>
+          <div class="py-6 px-4 rounded-xl bg-obsidian border border-borderSubtle flex items-center gap-4">
+            <div class="p-[2.5px] rounded-full bg-gradient-to-tr from-[#E5B486] via-[#5D4150] to-[#7A95B0] shrink-0">
+              <div class="w-[74px] h-[74px] rounded-full overflow-hidden bg-logoDark border-2 border-obsidian">
+                <img
+                  src="img/logo-v3-final.png"
+                  data-asset="v3"
+                  alt="Instagram Avatar Otra Nota"
+                  class="w-full h-full object-contain block"
+                  onerror="window.handleImgError(this, 'img/logo-v3-final.png')"
+                />
+              </div>
+            </div>
+            <div class="min-w-0">
+              <p class="font-mono text-xs text-ink font-semibold truncate">@otranota.oficial</p>
+              <p class="text-xs text-muted mt-1">Alto contraste en feed y stories.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Favicon de Navegador -->
+        <div class="p-6 rounded-2xl bg-card border border-borderSubtle flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[10px] text-warm uppercase tracking-widest">WEB / PESTANA</span>
+            <h3 class="font-display font-bold text-base text-ink mt-1 mb-4">Favicon de Navegador</h3>
+          </div>
+          <div class="py-6 px-4 rounded-xl bg-obsidian border border-borderSubtle flex flex-col justify-center">
+            <div class="flex items-center gap-2 px-3 py-2 rounded-t-lg bg-[#1C202B] border border-borderSubtle max-w-[230px]">
+              <div class="w-5 h-5 rounded overflow-hidden bg-logoDark shrink-0">
+                <img
+                  src="img/logo-v3-final.png"
+                  data-asset="v3"
+                  alt="Favicon Otra Nota"
+                  class="w-full h-full object-contain block"
+                  onerror="window.handleImgError(this, 'img/logo-v3-final.png')"
+                />
+              </div>
+              <span class="text-xs text-ink truncate font-sans">Otra Nota — Sitio Oficial</span>
+              <span class="ml-auto text-[10px] text-muted">✕</span>
+            </div>
+            <div class="h-7 rounded-b-lg bg-[#141720] border-x border-b border-borderSubtle px-3 flex items-center">
+              <span class="font-mono text-[10px] text-muted truncate">https://otranota.com.ar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. SECCIÓN 05 // SISTEMA CROMÁTICO & APLICACIONES
+       ========================================================================= -->
+  <section id="paleta" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-10 reveal">
+        <span class="font-mono text-xs tracking-widest text-warm uppercase block mb-2.5">05 // SISTEMA CROMÁTICO &amp; APLICACIONES</span>
+        <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink tracking-tight">Paleta Oficial &amp; Rendimiento</h2>
+        <p class="mt-2.5 text-sm sm:text-base text-muted max-w-2xl">
+          Hacé clic en cualquier muestra cromática para copiar su código HEX al portapapeles.
         </p>
       </div>
 
-      <!-- Live Surface Tester Banner -->
-      <div
-        id="surfaceTester"
-        class="reveal relative w-full h-56 sm:h-64 rounded-3xl border border-white/15 psychedelic-bg flex items-center justify-center p-8 mb-8 transition-all duration-500 overflow-hidden"
-      >
-        <div id="surfaceLogoWrapper" class="w-56 sm:w-72 transition-transform duration-300">
-          <div id="surfaceLogoMount" class="logo-svg-mount" data-color="#FFFFFF" data-mask-id="surface-mask"></div>
-        </div>
-        <div class="absolute bottom-4 left-5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 font-mono text-[11px] text-white">
-          SUPERFICIE ACTIVA: <span id="activeSurfaceName" class="text-amberGlow">Atmósfera Psicodélica</span>
-        </div>
-        <button
-          id="resetGradientBtn"
-          type="button"
-          class="absolute bottom-4 right-5 px-3 py-1 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/15 font-mono text-[11px] text-white transition-colors cursor-pointer"
-        >
-          Ver Degradado
+      <!-- 5 Muestras Interactivas -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-14 reveal">
+        <button type="button" class="swatch-card text-left rounded-2xl bg-card border border-borderSubtle hover:border-warm/50 p-3 transition-all cursor-pointer" data-hex="#1E1F26">
+          <div class="h-20 rounded-xl bg-[#1E1F26] border border-white/10 mb-3 relative overflow-hidden">
+            <span class="copy-badge absolute inset-0 bg-obsidian/85 text-warm font-mono text-xs flex items-center justify-center opacity-0 transition-opacity">Copiado ✓</span>
+          </div>
+          <span class="block font-mono text-xs text-ink font-semibold">#1E1F26</span>
+          <span class="block text-xs text-muted mt-0.5">Obsidiana</span>
+        </button>
+
+        <button type="button" class="swatch-card text-left rounded-2xl bg-card border border-borderSubtle hover:border-warm/50 p-3 transition-all cursor-pointer" data-hex="#FFFFFF">
+          <div class="h-20 rounded-xl bg-[#FFFFFF] border border-black/10 mb-3 relative overflow-hidden">
+            <span class="copy-badge absolute inset-0 bg-obsidian/85 text-warm font-mono text-xs flex items-center justify-center opacity-0 transition-opacity">Copiado ✓</span>
+          </div>
+          <span class="block font-mono text-xs text-ink font-semibold">#FFFFFF</span>
+          <span class="block text-xs text-muted mt-0.5">Blanco Puro</span>
+        </button>
+
+        <button type="button" class="swatch-card text-left rounded-2xl bg-card border border-borderSubtle hover:border-warm/50 p-3 transition-all cursor-pointer" data-hex="#F3C28C">
+          <div class="h-20 rounded-xl bg-[#F3C28C] mb-3 relative overflow-hidden">
+            <span class="copy-badge absolute inset-0 bg-obsidian/85 text-warm font-mono text-xs flex items-center justify-center opacity-0 transition-opacity">Copiado ✓</span>
+          </div>
+          <span class="block font-mono text-xs text-ink font-semibold">#F3C28C</span>
+          <span class="block text-xs text-muted mt-0.5">Ámbar Cálido</span>
+        </button>
+
+        <button type="button" class="swatch-card text-left rounded-2xl bg-card border border-borderSubtle hover:border-warm/50 p-3 transition-all cursor-pointer" data-hex="#5D4150">
+          <div class="h-20 rounded-xl bg-[#5D4150] mb-3 relative overflow-hidden">
+            <span class="copy-badge absolute inset-0 bg-obsidian/85 text-warm font-mono text-xs flex items-center justify-center opacity-0 transition-opacity">Copiado ✓</span>
+          </div>
+          <span class="block font-mono text-xs text-ink font-semibold">#5D4150</span>
+          <span class="block text-xs text-muted mt-0.5">Ciruela Ahumado</span>
+        </button>
+
+        <button type="button" class="swatch-card col-span-2 sm:col-span-1 text-left rounded-2xl bg-card border border-borderSubtle hover:border-warm/50 p-3 transition-all cursor-pointer" data-hex="#7E9BB8">
+          <div class="h-20 rounded-xl bg-[#7E9BB8] mb-3 relative overflow-hidden">
+            <span class="copy-badge absolute inset-0 bg-obsidian/85 text-warm font-mono text-xs flex items-center justify-center opacity-0 transition-opacity">Copiado ✓</span>
+          </div>
+          <span class="block font-mono text-xs text-ink font-semibold">#7E9BB8</span>
+          <span class="block text-xs text-muted mt-0.5">Azul Acero</span>
         </button>
       </div>
 
-      <!-- Interactive Swatches Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 reveal">
-        <!-- Swatch 1 -->
-        <button type="button" class="swatch-card group text-left rounded-2xl bg-slateDeep border border-white/10 hover:border-white/30 p-3 transition-all cursor-pointer" data-hex="#FFFFFF" data-name="Blanco Puro" data-logo-color="#0B0E14">
-          <div class="h-20 rounded-xl bg-[#FFFFFF] border border-black/10 mb-3 relative overflow-hidden">
-            <span class="copy-badge absolute inset-0 bg-black/75 text-white font-mono text-xs flex items-center justify-center opacity-0 transition-opacity">Copiado ✓</span>
-          </div>
-          <span class="block font-mono text-xs text-ink font-medium">#FFFFFF</span>
-          <span class="block text-xs text-muted mt-0.5">Blanco Puro</span>
-          <span class="block font-mono text-[10px] text-muted/70 mt-1">Marca</span>
-        </button>
-
-        <!-- Swatch 2 -->
-        <button type="button" class="swatch-card group text-left rounded-2xl bg-slateDeep border border-white/10 hover:border-white/30 p-3 transition-all cursor-pointer" data-hex="#22222A" data-name="Pizarra Base" data-logo-color="#FFFFFF">
-          <div class="h-20 rounded-xl bg-[#22222A] border border-white/10 mb-3 relative overflow-hidden">
-            <span class="copy-badge absolute inset-0 bg-black/75 text-white font-mono text-xs flex items-center justify-center opacity-0 transition-opacity">Copiado ✓</span>
-          </div>
-          <span class="block font-mono text-xs text-ink font-medium">#22222A</span>
-          <span class="block text-xs text-muted mt-0.5">Pizarra Base</span>
-          <span class="block font-mono text-[10px] text-muted/70 mt-1">Soporte Oficial</span>
-        </button>
-
-        <!-- Swatch 3 -->
-        <button type="button" class="swatch-card group text-left rounded-2xl bg-slateDeep border border-white/10 hover:border-white/30 p-3 transition-all cursor-pointer" data-hex="#0B0E14" data-name="Obsidiana" data-logo-color="#FFFFFF">
-          <div class="h-20 rounded-xl bg-[#0B0E14] border border-white/10 mb-3 relative overflow-hidden">
-            <span class="copy-badge absolute inset-0 bg-black/75 text-white font-mono text-xs flex items-center justify-center opacity-0 transition-opacity">Copiado ✓</span>
-          </div>
-          <span class="block font-mono text-xs text-ink font-medium">#0B0E14</span>
-          <span class="block text-xs text-muted mt-0.5">Obsidiana</span>
-          <span class="block font-mono text-[10px] text-muted/70 mt-1">Escenario / Web</span>
-        </button>
-
-        <!-- Swatch 4 -->
-        <button type="button" class="swatch-card group text-left rounded-2xl bg-slateDeep border border-white/10 hover:border-white/30 p-3 transition-all cursor-pointer" data-hex="#F4C08A" data-name="Ámbar Psicodélico" data-logo-color="#0B0E14">
-          <div class="h-20 rounded-xl bg-[#F4C08A] mb-3 relative overflow-hidden">
-            <span class="copy-badge absolute inset-0 bg-black/75 text-white font-mono text-xs flex items-center justify-center opacity-0 transition-opacity">Copiado ✓</span>
-          </div>
-          <span class="block font-mono text-xs text-ink font-medium">#F4C08A</span>
-          <span class="block text-xs text-muted mt-0.5">Ámbar Psicodélico</span>
-          <span class="block font-mono text-[10px] text-muted/70 mt-1">Acento Atmósfera</span>
-        </button>
-
-        <!-- Swatch 5 -->
-        <button type="button" class="swatch-card group text-left rounded-2xl bg-slateDeep border border-white/10 hover:border-white/30 p-3 transition-all cursor-pointer" data-hex="#7A9BB8" data-name="Azul Bruma" data-logo-color="#FFFFFF">
-          <div class="h-20 rounded-xl bg-[#7A9BB8] mb-3 relative overflow-hidden">
-            <span class="copy-badge absolute inset-0 bg-black/75 text-white font-mono text-xs flex items-center justify-center opacity-0 transition-opacity">Copiado ✓</span>
-          </div>
-          <span class="block font-mono text-xs text-ink font-medium">#7A9BB8</span>
-          <span class="block text-xs text-muted mt-0.5">Azul Bruma</span>
-          <span class="block font-mono text-[10px] text-muted/70 mt-1">Degradado</span>
-        </button>
-
-        <!-- Swatch 6 -->
-        <button type="button" class="swatch-card group text-left rounded-2xl bg-slateDeep border border-white/10 hover:border-white/30 p-3 transition-all cursor-pointer" data-hex="#5D4756" data-name="Ciruela Humo" data-logo-color="#FFFFFF">
-          <div class="h-20 rounded-xl bg-[#5D4756] mb-3 relative overflow-hidden">
-            <span class="copy-badge absolute inset-0 bg-black/75 text-white font-mono text-xs flex items-center justify-center opacity-0 transition-opacity">Copiado ✓</span>
-          </div>
-          <span class="block font-mono text-xs text-ink font-medium">#5D4756</span>
-          <span class="block text-xs text-muted mt-0.5">Ciruela Humo</span>
-          <span class="block font-mono text-[10px] text-muted/70 mt-1">Profundidad</span>
-        </button>
+      <!-- Matriz de Rendimiento Técnico -->
+      <div class="reveal rounded-2xl bg-card border border-borderSubtle overflow-hidden">
+        <div class="px-6 py-4 border-b border-borderSubtle flex items-center justify-between">
+          <h3 class="font-display font-bold text-sm sm:text-base text-ink">Matriz de Rendimiento Técnico</h3>
+          <span class="font-mono text-[10px] text-warm uppercase tracking-widest">VALIDACIÓN DE MARCA</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-borderSubtle font-mono text-[11px] uppercase tracking-wider text-muted bg-obsidian/50">
+                <th class="py-3.5 px-6">Entorno</th>
+                <th class="py-3.5 px-6">Evaluación</th>
+                <th class="py-3.5 px-6">Justificación Funcional</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-borderSubtle text-sm">
+              <tr>
+                <td class="py-4 px-6 font-medium text-ink">Legibilidad a distancia</td>
+                <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full font-mono text-[11px] bg-emerald-500/15 text-emerald-300">ÓPTIMA</span></td>
+                <td class="py-4 px-6 text-muted">El bloque compacto en peso Extended Black asegura lectura instantánea en carteles y festivales.</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-ink">Reducción a avatar</td>
+                <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full font-mono text-[11px] bg-emerald-500/15 text-emerald-300">ÓPTIMA</span></td>
+                <td class="py-4 px-6 text-muted">Sin trazos finos que se empasten; conserva proporciones equilibradas dentro de marcos circulares.</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-ink">Bordado / Serigrafía</td>
+                <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full font-mono text-[11px] bg-emerald-500/15 text-emerald-300">ÓPTIMA</span></td>
+                <td class="py-4 px-6 text-muted">Geometría limpia a una sola tinta y una única incisión bien proporcionada para textiles y pines.</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6 font-medium text-ink">Visuales en vivo</td>
+                <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full font-mono text-[11px] bg-emerald-500/15 text-emerald-300">ÓPTIMA</span></td>
+                <td class="py-4 px-6 text-muted">Alto contraste en blanco puro sobre pantallas LED, videos y luces de escenario sin requerir contornos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       SECTION 06: MATRIZ DE RENDIMIENTO & FOOTER
+       8. FOOTER / COLOFÓN EDITORIAL
        ========================================================================= -->
-  <section id="rendimiento" class="py-24 sm:py-28 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="mb-12 reveal">
-        <span class="font-mono text-xs tracking-widest text-amberGlow uppercase block mb-3">06 // MATRIZ DE RENDIMIENTO</span>
-        <h2 class="font-display font-bold text-2xl sm:text-4xl text-ink tracking-tight">Justificación Funcional de la Propuesta</h2>
-      </div>
-
-      <!-- Editorial Comparison Table -->
-      <div class="reveal overflow-x-auto rounded-2xl border border-white/10 bg-slateDeep">
-        <table class="w-full text-left border-collapse min-w-[640px]">
-          <thead>
-            <tr class="border-b border-white/10 bg-white/[0.03] font-mono text-xs uppercase tracking-wider text-muted">
-              <th class="py-4 px-6">Criterio Técnico</th>
-              <th class="py-4 px-6">Versiones Anteriores</th>
-              <th class="py-4 px-6 text-amberGlow">Solución Final (Bloque + Incisión)</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-white/10 text-sm">
-            <tr class="hover:bg-white/[0.02] transition-colors">
-              <td class="py-4 px-6 font-medium text-ink">Legibilidad en Avatar (32px)</td>
-              <td class="py-4 px-6 text-muted">El asta fina de la corchea desaparece y la lectura de la «T» se confunde.</td>
-              <td class="py-4 px-6 text-ink">Lectura 100% nítida e inmediata incluso en miniaturas móviles y favicons.</td>
-            </tr>
-            <tr class="hover:bg-white/[0.02] transition-colors">
-              <td class="py-4 px-6 font-medium text-ink">Reproducción en Merch / Bordado</td>
-              <td class="py-4 px-6 text-muted">Curvas delgadas y aire negativo estrecho se empastan con tinta o hilo.</td>
-              <td class="py-4 px-6 text-ink">Cortes rectos y grosores sólidos ideales para serigrafía, bordado y pines.</td>
-            </tr>
-            <tr class="hover:bg-white/[0.02] transition-colors">
-              <td class="py-4 px-6 font-medium text-ink">Impacto en Grilla de Festivales</td>
-              <td class="py-4 px-6 text-muted">Peso visual irregular que pierde fuerza frente a otras bandas del cartel.</td>
-              <td class="py-4 px-6 text-ink">Sello rectangular compacto de máxima jerarquía y presencia instantánea.</td>
-            </tr>
-            <tr class="hover:bg-white/[0.02] transition-colors">
-              <td class="py-4 px-6 font-medium text-ink">Versatilidad sobre Visuales</td>
-              <td class="py-4 px-6 text-muted">Requiere fondos oscuros planos para no perder los detalles del ícono.</td>
-              <td class="py-4 px-6 text-ink">Funciona en blanco puro, negro o recorte sobre fotos, videos y luces LED.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Minimalist Editorial Footer -->
-  <footer class="border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 bg-obsidian">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-muted">
-      <div class="flex items-center gap-3">
-        <span class="text-ink font-semibold tracking-wider">OTRA NOTA — BRAND SHOWCASE</span>
-        <span class="text-white/20">|</span>
+  <footer class="py-12 px-4 sm:px-6 lg:px-8 bg-obsidian">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 font-mono text-xs text-muted">
+        <span class="text-ink font-semibold tracking-wider">OTRA NOTA // BRAND DOSSIER</span>
+        <span class="text-borderSubtle">|</span>
         <span>2026</span>
       </div>
-      <p class="text-center sm:text-right text-xs text-ink/90 font-sans">
+      <p class="text-center sm:text-right text-xs sm:text-sm text-ink/90">
         Diseñado por Ariel Contini para Nicolas Rey de "Otra Nota".
       </p>
     </div>
   </footer>
 
   <!-- =========================================================================
-       MODAL: CARGAR ASSETS LOCALES (PNG/JPG)
+       MODAL OPCIONAL: PREVISUALIZAR IMÁGENES LOCALES SIN SERVIDOR
        ========================================================================= -->
-  <div id="assetsModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="w-full max-w-lg rounded-3xl bg-slateDeep border border-white/15 p-6 sm:p-7 shadow-2xl">
+  <div id="previewModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-card border border-borderSubtle p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <span class="font-mono text-[10px] text-amberGlow uppercase tracking-widest">PREVISUALIZACIÓN LOCAL</span>
-          <h3 class="font-display font-bold text-lg text-ink">Cargar tus archivos originales</h3>
+          <span class="font-mono text-[10px] text-warm uppercase tracking-widest">AYUDA DE PREVISUALIZACIÓN</span>
+          <h3 class="font-display font-bold text-lg text-ink">Cargar imágenes locales</h3>
         </div>
-        <button id="closeAssetsModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-muted hover:text-ink transition-colors cursor-pointer">
+        <button id="closePreviewModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-muted hover:text-ink transition-colors cursor-pointer">
           ✕
         </button>
       </div>
       <p class="text-xs text-muted mb-5 leading-relaxed">
-        Seleccioná tus imágenes locales (JPG/PNG) para reemplazar temporalmente los vectores en esta sesión de presentación. Los archivos no se suben a ningún servidor.
+        Si todavía no armaste la carpeta <code class="font-mono text-warm">img/</code> junto al HTML, podés seleccionar tus 4 archivos aquí para previsualizar el sitio al instante.
       </p>
 
       <div class="space-y-3">
-        <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-white/10 hover:border-amberGlow/40 cursor-pointer transition-colors">
+        <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-borderSubtle hover:border-warm/50 cursor-pointer transition-colors">
           <div>
-            <span class="block text-xs font-medium text-ink">Portada / Hero (Opcional)</span>
-            <span class="block font-mono text-[10px] text-muted">OtraNota-psicodelico2.jpg</span>
+            <span class="block text-xs font-medium text-ink">Portada (1:1 con fondo atmosférico)</span>
+            <span class="block font-mono text-[10px] text-warm">img/logo-portada.jpg</span>
           </div>
           <span class="px-3 py-1 rounded-lg bg-white/10 font-mono text-[11px] text-ink">Elegir</span>
-          <input type="file" accept="image/*" class="hidden asset-file-input" data-target="hero" />
+          <input type="file" accept="image/*" class="hidden local-asset-input" data-asset-key="portada" />
         </label>
 
-        <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-white/10 hover:border-amberGlow/40 cursor-pointer transition-colors">
+        <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-borderSubtle hover:border-warm/50 cursor-pointer transition-colors">
           <div>
             <span class="block text-xs font-medium text-ink">Etapa 01 — Versión Inicial</span>
-            <span class="block font-mono text-[10px] text-muted">otra-nota-vieja.jpg</span>
+            <span class="block font-mono text-[10px] text-warm">img/logo-v1-original.jpg</span>
           </div>
           <span class="px-3 py-1 rounded-lg bg-white/10 font-mono text-[11px] text-ink">Elegir</span>
-          <input type="file" accept="image/*" class="hidden asset-file-input" data-target="v1" />
+          <input type="file" accept="image/*" class="hidden local-asset-input" data-asset-key="v1" />
         </label>
 
-        <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-white/10 hover:border-amberGlow/40 cursor-pointer transition-colors">
+        <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-borderSubtle hover:border-warm/50 cursor-pointer transition-colors">
           <div>
             <span class="block text-xs font-medium text-ink">Etapa 02 — Iteración Intermedia</span>
-            <span class="block font-mono text-[10px] text-muted">iteracion.jpg</span>
+            <span class="block font-mono text-[10px] text-warm">img/logo-v2-iteracion.jpg</span>
           </div>
           <span class="px-3 py-1 rounded-lg bg-white/10 font-mono text-[11px] text-ink">Elegir</span>
-          <input type="file" accept="image/*" class="hidden asset-file-input" data-target="v2" />
+          <input type="file" accept="image/*" class="hidden local-asset-input" data-asset-key="v2" />
         </label>
 
-        <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-white/10 hover:border-amberGlow/40 cursor-pointer transition-colors">
+        <label class="flex items-center justify-between p-3 rounded-xl bg-obsidian border border-borderSubtle hover:border-warm/50 cursor-pointer transition-colors">
           <div>
-            <span class="block text-xs font-medium text-ink">Etapa 03 — Solución Final</span>
-            <span class="block font-mono text-[10px] text-muted">logo-iso@4x.png</span>
+            <span class="block text-xs font-medium text-ink">Etapa 03 — Solución Final (1:1)</span>
+            <span class="block font-mono text-[10px] text-warm">img/logo-v3-final.png</span>
           </div>
           <span class="px-3 py-1 rounded-lg bg-white/10 font-mono text-[11px] text-ink">Elegir</span>
-          <input type="file" accept="image/*" class="hidden asset-file-input" data-target="v3" />
+          <input type="file" accept="image/*" class="hidden local-asset-input" data-asset-key="v3" />
         </label>
       </div>
     </div>
   </div>
 
-  <!-- Hidden quick file input for clicking directly on Evolution cards -->
-  <input id="quickFileInput" type="file" accept="image/*" class="hidden" />
-
   <!-- =========================================================================
-       VANILLA JAVASCRIPT (SVG MOUNT, INSPECTOR, SLIDER, SWATCHES, UPLOAD)
+       JAVASCRIPT: FALLBACKS, INSPECTOR, SLIDER, SWATCHES & PREVIEW LOADER
        ========================================================================= -->
   <script>
     (function () {
       'use strict';
 
-      /**
-       * 1. REUSABLE INLINE SVG GENERATOR FOR "OTRA NOTA"
-       * Renders the stacked, wide, 11° forward-slanted block with the clean diagonal
-       * negative-space incision on the upper-right arc of the "O" in NOTA.
-       */
-      function createOtraNotaSVG(fillColor, maskId) {
-        return `
-          <svg viewBox="0 0 460 210" class="w-full h-auto block select-none" role="img" aria-label="Logotipo OTRA NOTA">
-            <defs>
-              <mask id="${maskId}">
-                <rect x="0" y="0" width="460" height="210" fill="white" />
-                <!-- Clean 11° diagonal negative-space incision in the O of NOTA -->
-                <polygon points="212,107 223,107 214,157 203,157" fill="black" />
-              </mask>
-            </defs>
-            <g fill="${fillColor}" mask="url(#${maskId})" font-family="Archivo, sans-serif" font-weight="900" font-style="italic" text-anchor="middle">
-              <text x="193" y="102" font-size="104" letter-spacing="-3" transform="scale(1.2, 1)">OTRA</text>
-              <text x="189" y="188" font-size="104" letter-spacing="-2.5" transform="scale(1.2, 1)">NOTA</text>
-            </g>
-          </svg>
-        `;
-      }
+      /* 1. FALLBACK VISUAL LIMPIO SI FALTA UNA IMAGEN EN img/ */
+      window.handleImgError = function (imgEl, expectedPath) {
+        if (imgEl.dataset.fallbackApplied === 'true') return;
+        imgEl.dataset.fallbackApplied = 'true';
+        imgEl.style.display = 'none';
 
-      // Mount all SVG instances across the page
-      document.querySelectorAll('.logo-svg-mount').forEach((el, idx) => {
-        const color = el.dataset.color || '#FFFFFF';
-        const maskId = el.dataset.maskId || `otra-nota-mask-${idx}`;
-        el.innerHTML = createOtraNotaSVG(color, maskId);
-      });
+        const placeholder = document.createElement('div');
+        placeholder.className = 'img-fallback';
+        placeholder.dataset.fallbackFor = imgEl.dataset.asset || '';
+        placeholder.innerHTML =
+          '<span class="font-mono text-[10px] uppercase tracking-widest text-warm mb-1">Imagen pendiente</span>' +
+          '<code class="font-mono text-xs text-ink bg-obsidian px-2.5 py-1 rounded border border-borderSubtle">' + expectedPath + '</code>';
 
-      /**
-       * 2. ANATOMY & BLUEPRINT INSPECTOR TOGGLES
-       */
+        imgEl.parentNode.appendChild(placeholder);
+      };
+
+      /* 2. INSPECTOR TÉCNICO: TOGGLES */
       const state = {
         grid: true,
         incision: true,
@@ -953,190 +851,120 @@
         invert: false,
       };
 
-      const blueprintCanvas = document.getElementById('blueprintCanvas');
+      const inspectorStage = document.getElementById('inspectorStage');
       const layerGrid = document.getElementById('layer-grid');
       const layerIncision = document.getElementById('layer-incision');
       const layerSafezone = document.getElementById('layer-safezone');
-      const anatomyLogoFill = document.getElementById('anatomy-logo-fill');
 
       document.querySelectorAll('.inspector-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.dataset.toggle;
           state[key] = !state[key];
 
-          // Toggle button active visual style
           if (state[key]) {
-            btn.classList.add('border-amberGlow/60', 'bg-amberGlow/15', 'text-amberGlow');
-            btn.classList.remove('border-white/15', 'bg-slateDeep', 'text-muted');
+            btn.classList.add('border-warm', 'bg-warm/15', 'text-warm');
+            btn.classList.remove('border-borderSubtle', 'bg-card', 'text-muted');
           } else {
-            btn.classList.remove('border-amberGlow/60', 'bg-amberGlow/15', 'text-amberGlow');
-            btn.classList.add('border-white/15', 'bg-slateDeep', 'text-muted');
+            btn.classList.remove('border-warm', 'bg-warm/15', 'text-warm');
+            btn.classList.add('border-borderSubtle', 'bg-card', 'text-muted');
           }
 
-          // Apply layer visibility
           layerGrid.style.opacity = state.grid ? '1' : '0';
           layerIncision.style.opacity = state.incision ? '1' : '0';
           layerSafezone.style.opacity = state.safezone ? '1' : '0';
-
-          // Apply B/N Inversion
-          if (state.invert) {
-            blueprintCanvas.classList.remove('bg-[#12151E]', 'blueprint-grid');
-            blueprintCanvas.classList.add('bg-[#F5F5F7]', 'blueprint-grid-light');
-            anatomyLogoFill.setAttribute('fill', '#0B0E14');
-          } else {
-            blueprintCanvas.classList.add('bg-[#12151E]', 'blueprint-grid');
-            blueprintCanvas.classList.remove('bg-[#F5F5F7]', 'blueprint-grid-light');
-            anatomyLogoFill.setAttribute('fill', '#FFFFFF');
-          }
+          inspectorStage.classList.toggle('inverted', state.invert);
         });
       });
 
-      /**
-       * 3. INTERACTIVE SCALE STRESS TEST SLIDER
-       */
+      /* 3. SLIDER DE ESCALA EN VIVO (24px - 220px) */
       const scaleSlider = document.getElementById('scaleSlider');
-      const scalableLogoBox = document.getElementById('scalableLogoBox');
+      const scalableLogoImg = document.getElementById('scalableLogoImg');
       const scaleBadge = document.getElementById('scaleBadge');
 
-      if (scaleSlider) {
+      if (scaleSlider && scalableLogoImg) {
         scaleSlider.addEventListener('input', (e) => {
           const px = parseInt(e.target.value, 10);
-          scalableLogoBox.style.width = `${px}px`;
+          scalableLogoImg.style.width = px + 'px';
+          scalableLogoImg.style.height = px + 'px';
 
-          let label = 'Tamaño Estándar';
-          if (px <= 48) label = 'Favicon / Micro Avatar';
-          else if (px <= 96) label = 'Avatar Móvil / Icono';
-          else if (px >= 240) label = 'Header / Escenario';
+          let label = 'Estándar Digital';
+          if (px <= 44) label = 'Favicon / Micro Avatar';
+          else if (px <= 96) label = 'Avatar Móvil';
+          else if (px >= 180) label = 'Header / Escenario';
 
-          scaleBadge.textContent = `${px}px — ${label}`;
+          scaleBadge.textContent = px + 'px — ' + label;
         });
       }
 
-      /**
-       * 4. COLOR PALETTE CLICK-TO-COPY & LIVE SURFACE TESTER
-       */
-      const surfaceTester = document.getElementById('surfaceTester');
-      const surfaceLogoMount = document.getElementById('surfaceLogoMount');
-      const activeSurfaceName = document.getElementById('activeSurfaceName');
-      const resetGradientBtn = document.getElementById('resetGradientBtn');
-
-      function copyTextSafe(text) {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = text;
-        tempInput.style.position = 'fixed';
-        tempInput.style.opacity = '0';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-        } catch (err) {
-          // Silent fallback
-        }
-        document.body.removeChild(tempInput);
+      /* 4. COPIAR HEX EN PALETA CROMÁTICA */
+      function copyHex(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
       }
 
       document.querySelectorAll('.swatch-card').forEach((card) => {
         card.addEventListener('click', () => {
-          const hex = card.dataset.hex;
-          const name = card.dataset.name;
-          const logoColor = card.dataset.logoColor || '#FFFFFF';
-
-          // Copy HEX
-          copyTextSafe(hex);
-
-          // Show brief feedback badge
+          copyHex(card.dataset.hex);
           const badge = card.querySelector('.copy-badge');
           if (badge) {
             badge.style.opacity = '1';
-            setTimeout(() => { badge.style.opacity = '0'; }, 1100);
+            setTimeout(() => { badge.style.opacity = '0'; }, 1000);
           }
-
-          // Update Live Surface Tester
-          surfaceTester.classList.remove('psychedelic-bg');
-          surfaceTester.style.backgroundColor = hex;
-          activeSurfaceName.textContent = `${name} (${hex})`;
-          surfaceLogoMount.innerHTML = createOtraNotaSVG(logoColor, 'surface-mask');
         });
       });
 
-      if (resetGradientBtn) {
-        resetGradientBtn.addEventListener('click', () => {
-          surfaceTester.style.backgroundColor = '';
-          surfaceTester.classList.add('psychedelic-bg');
-          activeSurfaceName.textContent = 'Atmósfera Psicodélica';
-          surfaceLogoMount.innerHTML = createOtraNotaSVG('#FFFFFF', 'surface-mask');
-        });
-      }
+      /* 5. MODAL DE PREVISUALIZACIÓN LOCAL */
+      const previewModal = document.getElementById('previewModal');
+      const openPreviewModalBtn = document.getElementById('openPreviewModalBtn');
+      const closePreviewModalBtn = document.getElementById('closePreviewModalBtn');
 
-      /**
-       * 5. LOCAL ASSET UPLOAD (MODAL + CLICK ON EVOLUTION CARDS)
-       */
-      const assetsModal = document.getElementById('assetsModal');
-      const openAssetsModalBtn = document.getElementById('openAssetsModalBtn');
-      const closeAssetsModalBtn = document.getElementById('closeAssetsModalBtn');
-      const quickFileInput = document.getElementById('quickFileInput');
-      let currentQuickTarget = null;
-
-      function applyUploadedImage(target, file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const src = ev.target.result;
-          if (target === 'hero') {
-            const heroSlot = document.getElementById('hero-logo-slot');
-            heroSlot.innerHTML = `<img src="${src}" alt="OTRA NOTA Hero" class="w-full max-w-xl mx-auto rounded-2xl shadow-2xl border border-white/15" />`;
-          } else {
-            const slot = document.getElementById(`slot-${target}`);
-            if (slot) {
-              slot.innerHTML = `<img src="${src}" alt="OTRA NOTA ${target}" class="w-full h-full object-contain rounded-lg" />`;
-            }
-          }
-        };
-        reader.readAsDataURL(file);
-      }
-
-      openAssetsModalBtn.addEventListener('click', () => {
-        assetsModal.classList.remove('hidden');
-        assetsModal.classList.add('flex');
+      openPreviewModalBtn.addEventListener('click', () => {
+        previewModal.classList.remove('hidden');
+        previewModal.classList.add('flex');
       });
 
-      closeAssetsModalBtn.addEventListener('click', () => {
-        assetsModal.classList.add('hidden');
-        assetsModal.classList.remove('flex');
+      closePreviewModalBtn.addEventListener('click', () => {
+        previewModal.classList.add('hidden');
+        previewModal.classList.remove('flex');
       });
 
-      assetsModal.addEventListener('click', (e) => {
-        if (e.target === assetsModal) {
-          assetsModal.classList.add('hidden');
-          assetsModal.classList.remove('flex');
+      previewModal.addEventListener('click', (e) => {
+        if (e.target === previewModal) {
+          previewModal.classList.add('hidden');
+          previewModal.classList.remove('flex');
         }
       });
 
-      document.querySelectorAll('.asset-file-input').forEach((input) => {
+      document.querySelectorAll('.local-asset-input').forEach((input) => {
         input.addEventListener('change', (e) => {
           const file = e.target.files && e.target.files[0];
-          applyUploadedImage(input.dataset.target, file);
+          const assetKey = input.dataset.assetKey;
+          if (!file || !assetKey) return;
+
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const dataUrl = ev.target.result;
+            // Actualizar todas las etiquetas <img> que usen ese asset
+            document.querySelectorAll('img[data-asset="' + assetKey + '"]').forEach((img) => {
+              img.src = dataUrl;
+              img.style.display = 'block';
+              img.dataset.fallbackApplied = 'false';
+              // Quitar fallback si existía
+              const siblingFallback = img.parentNode.querySelector('.img-fallback[data-fallback-for="' + assetKey + '"]');
+              if (siblingFallback) siblingFallback.remove();
+            });
+          };
+          reader.readAsDataURL(file);
         });
       });
 
-      document.querySelectorAll('.upload-trigger').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          currentQuickTarget = trigger.dataset.uploadTarget;
-          quickFileInput.value = '';
-          quickFileInput.click();
-        });
-      });
-
-      quickFileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (currentQuickTarget && file) {
-          applyUploadedImage(currentQuickTarget, file);
-        }
-      });
-
-      /**
-       * 6. SCROLL REVEAL & ACTIVE NAV HIGHLIGHT
-       */
+      /* 6. SCROLL REVEAL & NAVEGACIÓN ACTIVA */
       const revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -1146,24 +974,21 @@
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.1 }
       );
-
       document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
       const sections = document.querySelectorAll('section[id]');
       const navLinks = document.querySelectorAll('.nav-link');
-
       window.addEventListener('scroll', () => {
         let currentId = '';
         sections.forEach((sec) => {
-          const top = sec.offsetTop - 120;
-          if (window.scrollY >= top) {
+          if (window.scrollY >= sec.offsetTop - 130) {
             currentId = sec.getAttribute('id');
           }
         });
         navLinks.forEach((link) => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
         });
       }, { passive: true });
     })();
